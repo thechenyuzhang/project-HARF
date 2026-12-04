@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Deploy backend (CloudFormation via Amplify Gen 2) and the static site
-# (Amplify Hosting manual deployment) for one branch.
+# Publish the built HARF site to an existing Amplify Hosting branch.
 #
+#   npm ci && npm --prefix legacy ci
 #   AWS_PROFILE=chenyu scripts/deploy.sh
 #
 # Env: AMPLIFY_APP_ID (default: HARF app), AMPLIFY_BRANCH (default: main), AWS_REGION (default: us-east-2)
@@ -12,17 +12,13 @@ APP_ID="${AMPLIFY_APP_ID:-d1teugon3t49oi}"
 BRANCH="${AMPLIFY_BRANCH:-main}"
 export AWS_REGION="${AWS_REGION:-us-east-2}"
 
-echo "→ Deploying backend for $APP_ID/$BRANCH"
-CI=1 npx ampx pipeline-deploy --branch "$BRANCH" --app-id "$APP_ID"
-
-echo "→ Writing amplify_outputs.json"
-npx ampx generate outputs --branch "$BRANCH" --app-id "$APP_ID"
-
 echo "→ Building site"
-npm run build
+bash scripts/build-production.sh "$APP_ID" "$BRANCH"
 
-ZIP="$(mktemp -d)/site.zip"
-(cd out && zip -qr "$ZIP" .)
+ZIP_DIR="$(mktemp -d)"
+trap 'rm -rf "$ZIP_DIR"' EXIT
+ZIP="$ZIP_DIR/site.zip"
+(cd dist && zip -qr "$ZIP" .)
 
 echo "→ Uploading site"
 DEPLOYMENT=$(aws amplify create-deployment --app-id "$APP_ID" --branch-name "$BRANCH" --output json)

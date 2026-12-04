@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Timeline | HARF</title>
+    <meta name="description" content="A short history of the AI boom, from the 2017 Transformer paper to today, and what changed for people along the way." />
+    <meta name="harf-timeline" content="data/timeline.json" />
+    <meta name="harf-refresh" content="60" />
+    <link rel="icon" type="image/svg+xml" href="src/harf-marca%20copy/logos/simbolo/svg/harf-simbolo-ferrugem.svg" />
+    <link rel="apple-touch-icon" href="src/harf-marca%20copy/logos/simbolo/png/harf-simbolo-ferrugem-512.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Hanken+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="src/harf-marca%20copy/cores-e-fontes/cores.css" />
+    <link rel="stylesheet" href="src/styles.css" />
+    <link rel="stylesheet" href="src/timeline.css" />
+    <script>
+      // As animações de entrada (o símbolo do logo e a constelação) passam quando o site é aberto
+      // ou recarregado. Quem volta de outra página do site encontra tudo já desenhado.
+      (function () {
+        try {
+          var nav = performance.getEntriesByType('navigation')[0];
+          var type = nav ? nav.type : 'navigate';
+          var inside = document.referrer && new URL(document.referrer).origin === location.origin;
+          if (type === 'back_forward' || (type === 'navigate' && inside)) document.documentElement.classList.add('is-return');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" src="src/header.js"></script>
+    <script type="module" src="src/timeline.js"></script>
+  </head>
+  <body id="top" class="tl-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+      <div class="site-header__brand">
+        <a href="./" class="site-header__logo" aria-label="HARF, home">
+          <svg class="harf-logo" viewBox="20 20 2146 760" role="img" aria-label="HARF, Human Agency, Reasoning &amp; Futures">
+<defs>
+<!-- The thirteen ridges, core first -->
+<path id="r1" d="M 407 820 C 407 770 393 770 393 720 S 407 670 407 620 A 33 33 0 0 1 473 620 C 473 670 459 670 459 720 S 473 770 473 820"/>
+<path id="r2" d="M 374 820 C 374 770 360 770 360 720 S 374 670 374 620 A 66 66 0 0 1 506 620 C 506 670 492 670 492 720 S 506 770 506 820"/>
+<path id="r3" d="M 341 820 C 341 770 327 770 327 720 S 341 670 341 620 A 99 99 0 0 1 539 620 C 539 670 525 670 525 720 S 539 770 539 820"/>
+<path id="r4" d="M 308 820 C 308 770 294 770 294 720 S 308 670 308 620 A 132 132 0 0 1 572 620 C 572 670 558 670 558 720 S 572 770 572 820"/>
+<path id="r5" d="M 275 820 C 275 770 261 770 261 720 S 275 670 275 620 A 165 165 0 0 1 605 620 C 605 670 591 670 591 720 S 605 770 605 820"/>
+<path id="r6" d="M 242 820 C 242 770 228 770 228 720 S 242 670 242 620 A 198 198 0 0 1 638 620 C 638 670 624 670 624 720 S 638 770 638 820"/>
+<path id="r7" d="M 209 820 C 209 770 195 770 195 720 S 209 670 209 620 A 231 231 0 0 1 671 620"/>
+<path id="r8" d="M 176 820 C 176 770 162 770 162 720 S 176 670 176 620 A 264 264 0 0 1 704 620"/>
+<path id="r9" d="M 143 820 C 143 770 129 770 129 720 S 143 670 143 620 A 297 297 0 0 1 737 620"/>
+<path id="r10" d="M 110 620 A 330 330 0 0 1 770 620"/>
+<path id="r11" d="M 77 620 A 363 363 0 0 1 803 620"/>
+<path id="r12" d="M 44 620 A 396 396 0 0 1 836 620"/>
+<path id="r13" d="M 11 620 A 429 429 0 0 1 869 620"/>
+<!-- The ridges as they look in the logo, with their breaks -->
+<g id="ridgeset">
+<use href="#r1"/>
+<use href="#r2" stroke-dasharray="330 30 2000"/>
+<use href="#r3" stroke-dasharray="150 30 420 30 2000"/>
+<use href="#r4" stroke-dasharray="470 30 2000"/>
+<use href="#r5" stroke-dasharray="260 30 380 30 2000"/>
+<use href="#r6" stroke-dasharray="560 30 300 30 2000"/>
+<use href="#r7" stroke-dasharray="340 30 520 30 2000"/>
+<use href="#r8" stroke-dasharray="620 30 2000"/>
+<use href="#r9" stroke-dasharray="420 30 360 30 2000"/>
+<use href="#r10" stroke-dasharray="300 30 2000"/>
+<use href="#r11" stroke-dasharray="520 30 2000"/>
+<use href="#r12" stroke-dasharray="380 30 2000"/>
+<use href="#r13"/>
+</g>
+<!-- The drawing mask: the same ridges without breaks, each one drawn in turn -->
+<mask id="drawmask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
+<g fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round">
+<use class="draw" href="#r1" style="animation-delay: .6s"/>
+<use class="draw" href="#r2" style="animation-delay: .7s"/>
+<use class="draw" href="#r3" style="animation-delay: .8s"/>
+<use class="draw" href="#r4" style="animation-delay: .9s"/>
+<use class="draw" href="#r5" style="animation-delay: 1s"/>
+<use class="draw" href="#r6" style="animation-delay: 1.1s"/>
+<use class="draw" href="#r7" style="animation-delay: 1.2s"/>
+<use class="draw" href="#r8" style="animation-delay: 1.3s"/>
+<use class="draw" href="#r9" style="animation-delay: 1.4s"/>
+<use class="draw" href="#r10" style="animation-delay: 1.5s"/>
+<use class="draw" href="#r11" style="animation-delay: 1.55s"/>
+<use class="draw" href="#r12" style="animation-delay: 1.6s"/>
+<use class="draw" href="#r13" style="animation-delay: 1.65s"/>
+</g>
+</mask>
+<g id="tripod">
+<line x1="400" y1="540" x2="400" y2="830"/>
+<line x1="400" y1="600" x2="240" y2="830"/>
+<line x1="400" y1="600" x2="540" y2="830"/>
+<rect x="386" y="490" width="28" height="70" rx="4"/>
+<rect x="384" y="586" width="32" height="28" rx="4"/>
+</g>
+<g id="scope" transform="translate(419 483) rotate(27.3) scale(0.78)">
+<rect x="-345" y="-42" width="80" height="84" rx="10"/>
+<rect x="-300" y="-34" width="370" height="68" rx="6"/>
+<rect x="40" y="-38" width="26" height="76" rx="4"/>
+<rect x="60" y="-24" width="150" height="48" rx="4"/>
+<rect x="205" y="-17" width="60" height="34" rx="4"/>
+<rect x="262" y="-12" width="34" height="24" rx="3"/>
+<rect x="274" y="-52" width="22" height="44" rx="3"/>
+<rect x="268" y="-62" width="34" height="14" rx="3"/>
+<rect x="70" y="-52" width="120" height="16" rx="4"/>
+<rect x="95" y="-38" width="10" height="16"/>
+<rect x="158" y="-38" width="10" height="16"/>
+</g>
+<path id="fillshape" d="M 162 278 L 594 278 A 375 375 0 0 1 642 304 L 642 770 A 30 30 0 0 1 612 800 L 150 800 A 30 30 0 0 1 120 770 L 120 317 A 441 441 0 0 1 162 278 Z"/>
+<clipPath id="fillclip"><use href="#fillshape"/></clipPath>
+<!-- The band of the frame; it travels with the frame so the solid part of the telescope follows it -->
+<clipPath id="frameclip"><path class="frame-move" clip-rule="evenodd" d="M 236 153 H 761 V 680 H 236 Z M 284 201 H 713 V 632 H 284 Z"/></clipPath>
+<clipPath id="wordclip"><rect x="720" y="20" width="1446" height="760"/></clipPath>
+</defs>
+<!-- Nome e nome por extenso: parados, vindos do arquivo de marca -->
+<image href="src/harf-marca%20copy/logos/estendido/svg/harf-logo-ferrugem-clara.svg" x="20" y="20" width="2146" height="760" clip-path="url(#wordclip)"/>
+<!-- The symbol, placed where it sits in the extended logo -->
+<g transform="translate(100 100) scale(0.8734) translate(-100 -133)">
+  <!-- Back copy of the frame: it travels underneath the filled square -->
+  <rect class="frame-back" x="260" y="177" width="477" height="479" fill="none" stroke="var(--ink)" stroke-width="48"/>
+  <use class="fill fillbox" href="#fillshape" fill="var(--ink)"/>
+  <g clip-path="url(#fillclip)" fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <use class="ghost" href="#ridgeset" stroke="var(--muted)" opacity="0"/>
+    <g mask="url(#drawmask)"><use class="ridges" href="#ridgeset" stroke="var(--line)"/></g>
+  </g>
+  <!-- Front copy of the frame: fades in on top once the back copy has landed -->
+  <rect class="frame-front" x="260" y="177" width="477" height="479" fill="none" stroke="var(--ink)" stroke-width="48"/>
+  <g clip-path="url(#fillclip)">
+    <g class="tele">
+      <g fill="var(--line)" stroke="var(--line)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><use href="#tripod"/><use href="#scope"/></g>
+      <g fill="var(--ink)" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><use href="#tripod"/></g>
+      <g fill="var(--ink)"><use href="#scope"/></g>
+    </g>
+    <g clip-path="url(#frameclip)">
+      <g class="solid" fill="var(--line)" stroke="var(--line)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><use href="#tripod"/><use href="#scope"/></g>
+    </g>
+  </g>
+</g>
+
+</svg>
+        </a>
+      </div>
+
+      <nav class="site-nav" aria-label="Main">
+        <a class="site-nav__home" href="#top" aria-label="HARF, back to top">
+          <img src="src/harf-marca%20copy/logos/simbolo/svg/harf-simbolo-ferrugem-clara.svg" alt="" width="681" height="687" />
+        </a>
+        <ul>
+          <li><a href="archive.html">Living Archive</a></li>
+          <li><a href="timeline.html" aria-current="page">Timeline</a></li>
+          <li><a href="./#about">About</a></li>
+          <li>
+            <a href="share.html" class="site-nav__cta">
+              <svg class="ink-box" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M-3 4 C 28 1.5, 66 5.5, 102 2" />
+                <path d="M-1 97 C 30 99.5, 72 95, 104 98.5" />
+                <path d="M2 -7 C 0.6 30, 3.2 68, 1.6 106" />
+                <path class="ink-box__heavy" d="M98.4 -10 C 99.6 28, 97.2 70, 98.8 112" />
+              </svg>
+              <span>Share your story</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      </div>
+    </header>
+
+    <!-- filtro de traço de pincel usado pelas ilustrações -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <filter id="tl-brush" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="3" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+
+    <main id="main" class="tl">
+      <section class="page-intro">
+        <p class="page-intro__pre">A short history of the AI boom</p>
+        <h1>How we got <em>here</em></h1>
+        <p class="page-intro__lead">
+          In under a decade, artificial intelligence went from a research paper to something people
+          talk to every day. Each dot below is one moment; see how they crowd together as the years go on.
+        </p>
+        <div class="kinds" role="group" aria-label="Show one kind of event"></div>
+        <p class="kinds__status" aria-live="polite"></p>
+      </section>
+
+      <nav class="overview" aria-label="Jump to a year">
+        <div class="overview__inner">
+          <div class="overview__plot" aria-hidden="true">
+            <span class="overview__now"></span>
+            <ol class="overview__dots"></ol>
+          </div>
+          <ol class="overview__years"></ol>
+          <p class="overview__tip" hidden><span class="overview__tip-when"></span><span class="overview__tip-title"></span></p>
+        </div>
+      </nav>
+
+      <div class="tl-chapters" aria-live="polite"></div>
+
+      <section class="tl-end">
+        <p class="tl-end__lead">The next entry is yours.</p>
+        <p>Tell us about a moment when AI changed how you think, work, create, or see yourself.</p>
+        <div class="tl-end__actions">
+          <a class="ink-button ink-button--solid" href="share.html"><svg class="ink-box" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-3 4 C 28 1.5, 66 5.5, 102 2" /><path d="M-1 97 C 30 99.5, 72 95, 104 98.5" /><path d="M2 -7 C 0.6 30, 3.2 68, 1.6 106" /><path class="ink-box__heavy" d="M98.4 -10 C 99.6 28, 97.2 70, 98.8 112" /></svg><span>Share your story</span></a>
+          <a class="ink-button" href="archive.html"><svg class="ink-box" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-3 4 C 28 1.5, 66 5.5, 102 2" /><path d="M-1 97 C 30 99.5, 72 95, 104 98.5" /><path d="M2 -7 C 0.6 30, 3.2 68, 1.6 106" /><path class="ink-box__heavy" d="M98.4 -10 C 99.6 28, 97.2 70, 98.8 112" /></svg><span>Explore the Living Archive</span></a>
+        </div>
+        <p class="tl-end__sources">Dates come from public announcements and news reports. Spotted an error? Tell us.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <a class="site-footer__logo" href="./" aria-label="HARF, home">
+          <img src="src/harf-marca%20copy/logos/simbolo/svg/harf-simbolo-ferrugem-clara.svg" alt="" width="681" height="687" />
+        </a>
+        <nav class="site-footer__nav" aria-label="Footer">
+          <ul>
+            <li><a href="share.html">Share</a></li>
+            <li><a href="archive.html">Living Archive</a></li>
+            <li><a href="timeline.html" aria-current="page">Timeline</a></li>
+            <li><a href="./#about">About</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="https://harf.media/admin/">Editors</a></li>
+          </ul>
+        </nav>
+        <div class="site-footer__contact">
+          <!-- Contato e redes: quando houver os endereços, troque role="link" aria-disabled="true" por href="…"
+               (mailto:… no Get in touch) e rode python3 scripts/build-pages.py. Símbolos oficiais, do Simple Icons (CC0). -->
+          <a class="site-footer__touch" role="link" aria-disabled="true">Get in touch</a>
+          <ul class="site-footer__social">
+            <li>
+              <a role="link" aria-disabled="true" aria-label="HARF on X">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" /></svg>
+              </a>
+            </li>
+            <li>
+              <a role="link" aria-disabled="true" aria-label="HARF on Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" /></svg>
+              </a>
+            </li>
+            <li>
+              <a role="link" aria-disabled="true" aria-label="HARF on Facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" /></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <p class="site-footer__small">© <span class="site-footer__year">2026</span> HARF, Human Agency, Reasoning &amp; Futures</p>
+      </div>
+    </footer>
+  </body>
+</html>
