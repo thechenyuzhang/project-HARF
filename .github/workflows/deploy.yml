@@ -1,7 +1,4 @@
-# Deploys the backend and the static site to Amplify (app d1teugon3t49oi) on
-# every push to main, with the same script used for manual deploys.
-# AWS access comes from the role harf-github-deploy via GitHub's OIDC token;
-# that role trusts only this repository's main branch, and no AWS keys are stored here.
+# Publish the static HARF site to its existing Amplify Hosting branch.
 name: Deploy
 
 on:
@@ -19,6 +16,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.repository == 'thechenyuzhang/project-HARF' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -27,9 +25,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            legacy/package-lock.json
+      - run: npm ci
+      - run: npm --prefix legacy ci
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::925450674585:role/harf-github-deploy
           aws-region: us-east-2
-      - run: npm ci
       - run: scripts/deploy.sh

@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Share your story | HARF</title>
+    <meta name="description" content="Tell HARF about a moment when AI changed how you think, work, create or see yourself. No name needed." />
+    <!-- De onde vêm os depoimentos e os eventos (troque pelo endereço da API quando houver) -->
+    <meta name="harf-archive" content="data/archive.json" />
+    <meta name="harf-timeline" content="data/timeline.json" />
+    <meta name="harf-refresh" content="60" />
+    <!-- Para onde vão as histórias novas e os pedidos de remoção. Vazio: modo de demonstração, nada sai do navegador -->
+    <meta name="harf-submit" content="" />
+    <link rel="icon" type="image/svg+xml" href="src/harf-marca%20copy/logos/simbolo/svg/harf-simbolo-ferrugem.svg" />
+    <link rel="apple-touch-icon" href="src/harf-marca%20copy/logos/simbolo/png/harf-simbolo-ferrugem-512.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Hanken+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="src/harf-marca%20copy/cores-e-fontes/cores.css" />
+    <link rel="stylesheet" href="src/styles.css" />
+    <link rel="stylesheet" href="src/share.css" />
+    <script>
+      // As animações de entrada (o símbolo do logo e a constelação) passam quando o site é aberto
+      // ou recarregado. Quem volta de outra página do site encontra tudo já desenhado.
+      (function () {
+        try {
+          var nav = performance.getEntriesByType('navigation')[0];
+          var type = nav ? nav.type : 'navigate';
+          var inside = document.referrer && new URL(document.referrer).origin === location.origin;
+          if (type === 'back_forward' || (type === 'navigate' && inside)) document.documentElement.classList.add('is-return');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" src="src/header.js"></script>
+    <script type="module" src="src/share.js"></script>
+  </head>
+  <body id="top" class="share-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+      <div class="site-header__brand">
+        <a href="./" class="site-header__logo" aria-label="HARF, home">
+          <svg class="harf-logo" viewBox="20 20 2146 760" role="img" aria-label="HARF, Human Agency, Reasoning &amp; Futures">
+<defs>
+<!-- The thirteen ridges, core first -->
+<path id="r1" d="M 407 820 C 407 770 393 770 393 720 S 407 670 407 620 A 33 33 0 0 1 473 620 C 473 670 459 670 459 720 S 473 770 473 820"/>
+<path id="r2" d="M 374 820 C 374 770 360 770 360 720 S 374 670 374 620 A 66 66 0 0 1 506 620 C 506 670 492 670 492 720 S 506 770 506 820"/>
+<path id="r3" d="M 341 820 C 341 770 327 770 327 720 S 341 670 341 620 A 99 99 0 0 1 539 620 C 539 670 525 670 525 720 S 539 770 539 820"/>
+<path id="r4" d="M 308 820 C 308 770 294 770 294 720 S 308 670 308 620 A 132 132 0 0 1 572 620 C 572 670 558 670 558 720 S 572 770 572 820"/>
+<path id="r5" d="M 275 820 C 275 770 261 770 261 720 S 275 670 275 620 A 165 165 0 0 1 605 620 C 605 670 591 670 591 720 S 605 770 605 820"/>
+<path id="r6" d="M 242 820 C 242 770 228 770 228 720 S 242 670 242 620 A 198 198 0 0 1 638 620 C 638 670 624 670 624 720 S 638 770 638 820"/>
+<path id="r7" d="M 209 820 C 209 770 195 770 195 720 S 209 670 209 620 A 231 231 0 0 1 671 620"/>
+<path id="r8" d="M 176 820 C 176 770 162 770 162 720 S 176 670 176 620 A 264 264 0 0 1 704 620"/>
+<path id="r9" d="M 143 820 C 143 770 129 770 129 720 S 143 670 143 620 A 297 297 0 0 1 737 620"/>
+<path id="r10" d="M 110 620 A 330 330 0 0 1 770 620"/>
+<path id="r11" d="M 77 620 A 363 363 0 0 1 803 620"/>
+<path id="r12" d="M 44 620 A 396 396 0 0 1 836 620"/>
+<path id="r13" d="M 11 620 A 429 429 0 0 1 869 620"/>
+<!-- The ridges as they look in the logo, with their breaks -->
+<g id="ridgeset">
+<use href="#r1"/>
+<use href="#r2" stroke-dasharray="330 30 2000"/>
+<use href="#r3" stroke-dasharray="150 30 420 30 2000"/>
+<use href="#r4" stroke-dasharray="470 30 2000"/>
+<use href="#r5" stroke-dasharray="260 30 380 30 2000"/>
+<use href="#r6" stroke-dasharray="560 30 300 30 2000"/>
+<use href="#r7" stroke-dasharray="340 30 520 30 2000"/>
+<use href="#r8" stroke-dasharray="620 30 2000"/>
+<use href="#r9" stroke-dasharray="420 30 360 30 2000"/>
+<use href="#r10" stroke-dasharray="300 30 2000"/>
+<use href="#r11" stroke-dasharray="520 30 2000"/>
+<use href="#r12" stroke-dasharray="380 30 2000"/>
+<use href="#r13"/>
+</g>
+<!-- The drawing mask: the same ridges without breaks, each one drawn in turn -->
+<mask id="drawmask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
+<g fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round">
+<use class="draw" href="#r1" style="animation-delay: .6s"/>
+<use class="draw" href="#r2" style="animation-delay: .7s"/>
+<use class="draw" href="#r3" style="animation-delay: .8s"/>
+<use class="draw" href="#r4" style="animation-delay: .9s"/>
+<use class="draw" href="#r5" style="animation-delay: 1s"/>
+<use class="draw" href="#r6" style="animation-delay: 1.1s"/>
+<use class="draw" href="#r7" style="animation-delay: 1.2s"/>
+<use class="draw" href="#r8" style="animation-delay: 1.3s"/>
+<use class="draw" href="#r9" style="animation-delay: 1.4s"/>
+<use class="draw" href="#r10" style="animation-delay: 1.5s"/>
+<use class="draw" href="#r11" style="animation-delay: 1.55s"/>
+<use class="draw" href="#r12" style="animation-delay: 1.6s"/>
+<use class="draw" href="#r13" style="animation-delay: 1.65s"/>
+</g>
+</mask>
+<g id="tripod">
+<line x1="400" y1="540" x2="400" y2="830"/>
+<line x1="400" y1="600" x2="240" y2="830"/>
+<line x1="400" y1="600" x2="540" y2="830"/>
+<rect x="386" y="490" width="28" height="70" rx="4"/>
+<rect x="384" y="586" width="32" height="28" rx="4"/>
+</g>
+<g id="scope" transform="translate(419 483) rotate(27.3) scale(0.78)">
+<rect x="-345" y="-42" width="80" height="84" rx="10"/>
+<rect x="-300" y="-34" width="370" height="68" rx="6"/>
+<rect x="40" y="-38" width="26" height="76" rx="4"/>
+<rect x="60" y="-24" width="150" height="48" rx="4"/>
+<rect x="205" y="-17" width="60" height="34" rx="4"/>
+<rect x="262" y="-12" width="34" height="24" rx="3"/>
+<rect x="274" y="-52" width="22" height="44" rx="3"/>
+<rect x="268" y="-62" width="34" height="14" rx="3"/>
+<rect x="70" y="-52" width="120" height="16" rx="4"/>
+<rect x="95" y="-38" width="10" height="16"/>
+<rect x="158" y="-38" width="10" height="16"/>
+</g>
+<path id="fillshape" d="M 162 278 L 594 278 A 375 375 0 0 1 642 304 L 642 770 A 30 30 0 0 1 612 800 L 150 800 A 30 30 0 0 1 120 770 L 120 317 A 441 441 0 0 1 162 278 Z"/>
+<clipPath id="fillclip"><use href="#fillshape"/></clipPath>
+<!-- The band of the frame; it travels with the frame so the solid part of the telescope follows it -->
+<clipPath id="frameclip"><path class="frame-move" clip-rule="evenodd" d="M 236 153 H 761 V 680 H 236 Z M 284 201 H 713 V 632 H 284 Z"/></clipPath>
+<clipPath id="wordclip"><rect x="720" y="20" width="1446" height="760"/></clipPath>
+</defs>
+<!-- Nome e nome por extenso: parados, vindos do arquivo de marca -->
+<image href="src/harf-marca%20copy/logos/estendido/svg/harf-logo-ferrugem-clara.svg" x="20" y="20" width="2146" height="760" clip-path="url(#wordclip)"/>
+<!-- The symbol, placed where it sits in the extended logo -->
+<g transform="translate(100 100) scale(0.8734) translate(-100 -133)">
+  <!-- Back copy of the frame: it travels underneath the filled square -->
+  <rect class="frame-back" x="260" y="177" width="477" height="479" fill="none" stroke="var(--ink)" stroke-width="48"/>
+  <use class="fill fillbox" href="#fillshape" fill="var(--ink)"/>
+  <g clip-path="url(#fillclip)" fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <use class="ghost" href="#ridgeset" stroke="var(--muted)" opacity="0"/>
+    <g mask="url(#drawmask)"><use class="ridges" href="#ridgeset" stroke="var(--line)"/></g>
+  </g>
+  <!-- Front copy of the frame: fades in on top once the back copy has landed -->
+  <rect class="frame-front" x="260" y="177" width="477" height="479" fill="none" stroke="var(--ink)" stroke-width="48"/>
+  <g clip-path="url(#fillclip)">
+    <g class="tele">
+      <g fill="var(--line)" stroke="var(--line)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><use href="#tripod"/><use href="#scope"/></g>
+      <g fill="var(--ink)" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><use href="#tripod"/></g>
+      <g fill="var(--ink)"><use href="#scope"/></g>
+    </g>
+    <g clip-path="url(#frameclip)">
+      <g class="solid" fill="var(--line)" stroke="var(--line)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><use href="#tripod"/><use href="#scope"/></g>
+    </g>
+  </g>
+</g>
+
+</svg>
+        </a>
+      </div>
+
+      <nav class="site-nav" aria-label="Main">
+        <a class="site-nav__home" href="#top" aria-label="HARF, back to top">
+          <img src="src/harf-marca%20copy/logos/simbolo/svg/harf-simbolo-ferrugem-clara.svg" alt="" width="681" height="687" />
+        </a>
+        <ul>
+          <li><a href="archive.html">Living Archive</a></li>
+          <li><a href="timeline.html">Timeline</a></li>
+          <li><a href="./#about">About</a></li>
+          <li>
+            <a href="share.html" class="site-nav__cta" aria-current="page">
+              <svg class="ink-box" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M-3 4 C 28 1.5, 66 5.5, 102 2" />
+                <path d="M-1 97 C 30 99.5, 72 95, 104 98.5" />
+                <path d="M2 -7 C 0.6 30, 3.2 68, 1.6 106" />
+                <path class="ink-box__heavy" d="M98.4 -10 C 99.6 28, 97.2 70, 98.8 112" />
+              </svg>
+              <span>Share your story</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      </div>
+    </header>
+
+    <main id="main" class="share">
+      <section class="page-intro">
+        <p class="page-intro__pre">Share your experience</p>
+        <h1>Share your <em>story</em></h1>
+        <p class="page-intro__lead">Tell us about a moment when AI changed how you think, work, create, or see yourself.</p>
+        <p class="page-intro__note">No name needed. Nothing is published without your permission.</p>
+      </section>
+
+      <div class="share__wrap">
+        <ol class="steps">
+          <li class="steps__item" data-step="story" aria-current="step"><span class="steps__node" aria-hidden="true"></span>Your story</li>
+          <li class="steps__item" data-step="context"><span class="steps__node" aria-hidden="true"></span>Context</li>
+          <li class="steps__item" data-step="choices"><span class="steps__node" aria-hidden="true"></span>Your choices</li>
+        </ol>
+
+        <form class="share-form" novalidate>
+          <svg class="ink-box" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-0.8 0.45 C 28 0.2, 66 0.6, 100.6 0.3" /><path d="M-0.4 99.6 C 30 99.85, 72 99.4, 101 99.75" /><path d="M0.55 -0.8 C 0.2 30, 0.85 68, 0.45 100.8" /><path class="ink-box__heavy" d="M99.5 -1.1 C 99.85 28, 99.2 70, 99.6 101.1" /></svg>
+          <p class="preview-note" hidden>This is a preview of the new site: you can try the form, but stories are not sent anywhere yet.</p>
+
+          <!-- 1. A história -->
+          <section class="step" data-step="story" aria-labelledby="step-story">
+            <h2 class="step__title" id="step-story" tabindex="-1">Your story</h2>
+            <fieldset class="field">
+          <legend class="q">Have you noticed AI changing the way you think?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="noticedChange" value="I rely on it more than I expected." /><svg class="choice__node" viewBox="-12 -12 24 24" aria-hidden="true"><circle class="choice__fill" r="5.2" /><path d="M-0.8 -8 C 4.6 -8.2, 8.2 -4.4, 8 0.4 C 7.8 5, 4.2 8.1, -0.4 8 C -5 7.9, -8.1 4.4, -8 -0.4 C -7.9 -4.8, -4.6 -7.9, 0.4 -8.1 C 1.8 -8.1, 2.8 -7.8, 3.8 -7.3" /></svg><span>I rely on it more than I expected.</span></label>
+            <label class="choice"><input type="radio" name="noticedChange" value="I feel more capable with it." /><svg class="choice__node" viewBox="-12 -12 24 24" aria-hidden="true"><circle class="choice__fill" r="5.2" /><path d="M-0.8 -8 C 4.6 -8.2, 8.2 -4.4, 8 0.4 C 7.8 5, 4.2 8.1, -0.4 8 C -5 7.9, -8.1 4.4, -8 -0.4 C -7.9 -4.8, -4.6 -7.9, 0.4 -8.1 C 1.8 -8.1, 2.8 -7.8, 3.8 -7.3" /></svg><span>I feel more capable with it.</span></label>
+            <label class="choice"><input type="radio" name="noticedChange" value="I sometimes question my own abilities." /><svg class="choice__node" viewBox="-12 -12 24 24" aria-hidden="true"><circle class="choice__fill" r="5.2" /><path d="M-0.8 -8 C 4.6 -8.2, 8.2 -4.4, 8 0.4 C 7.8 5, 4.2 8.1, -0.4 8 C -5 7.9, -8.1 4.4, -8 -0.4 C -7.9 -4.8, -4.6 -7.9, 0.4 -8.1 C 1.8 -8.1, 2.8 -7.8, 3.8 -7.3" /></svg><span>I sometimes question my own abilities.</span></label>
+            <label class="choice"><input type="radio" name="noticedChange" value="I haven&#x27;t noticed much change." /><svg class="choice__node" viewBox="-12 -12 24 24" aria-hidden="true"><circle class="choice__fill" r="5.2" /><path d="M-0.8 -8 C 4.6 -8.2, 8.2 -4.4, 8 0.4 C 7.8 5, 4.2 8.1, -0.4 8 C -5 7.9, -8.1 4.4, -8 -0.4 C -7.9 -4.8, -4.6 -7.9, 0.4 -8.1 C 1.8 -8.1, 2.8 -7.8, 3.8 -7.3" /></svg><span>I haven&#x27;t noticed much change.</span></label>
+            <label class="choice"><input type="radio" name="noticedChange" value="I&#x27;m still figuring it out." /><svg class="choice__node" viewBox="-12 -12 24 24" aria-hidden="true"><circle class="choice__fill" r="5.2" /><path d="M-0.8 -8 C 4.6 -8.2, 8.2 -4.4, 8 0.4 C 7.8 5, 4.2 8.1, -0.4 8 C -5 7.9, -8.1 4.4, -8 -0.4 C -7.9 -4.8, -4.6 -7.9, 0.4 -8.1 C 1.8 -8.1, 2.8 -7.8, 3.8 -7.3" /></svg><span>I&#x27;m still figuring it out.</span></label>
+          </div>
+        </fieldset>
+            <div class="field" data-when="noticedChange" hidden>
+              <label class="field__label" for="f-firstNoticed">Can you remember a moment when you first noticed this?</label>
+              <textarea class="input input--area" id="f-firstNoticed" name="firstNoticed" rows="3" maxlength="5000"></textarea>
+            </div>
+
+            <div class="field">
+              <label class="q" for="f-testimony">Can you describe a specific moment when AI changed something about the way you think, work, learn, or relate to others?</label>
+              <p class="field__hint" id="testimony-hint">A concrete moment matters more than a general opinion. Any language, any length.</p>
+              <details class="prompts">
+                <summary>Need a prompt?</summary>
+                <ul>
+              <li><button type="button" class="prompts__item" data-prompt="moment">Tell us about a moment when AI changed something in your life — or made you question something you previously believed.</button></li>
+              <li><button type="button" class="prompts__item" data-prompt="confidence">Has AI changed how confident you feel about your own thinking?</button></li>
+              <li><button type="button" class="prompts__item" data-prompt="hidden">Have you ever hidden how much you rely on AI?</button></li>
+              <li><button type="button" class="prompts__item" data-prompt="discovery">Has AI helped you discover an ability you didn&#x27;t know you had?</button></li>
+              <li><button type="button" class="prompts__item" data-prompt="speed">Do you sometimes feel overwhelmed by the speed of technological change?</button></li>
+              <li><button type="button" class="prompts__item" data-prompt="learning">Has AI changed how you learn or approach difficult problems?</button></li>
+              <li><button type="button" class="prompts__item" data-prompt="delegated">Is there something you no longer do yourself because AI does it for you?</button></li>
+              <li><button type="button" class="prompts__item" data-prompt="understood">What do you wish your professors, colleagues, or employers understood about your experience?</button></li>
+                </ul>
+              </details>
+              <p class="prompt-chosen" hidden><span class="prompt-chosen__text"></span><button type="button" class="link-button prompt-chosen__clear">Remove the prompt</button></p>
+              <input type="hidden" name="prompt" />
+              <textarea class="input input--lined" id="f-testimony" name="testimony" rows="9" maxlength="20000" placeholder="Start writing…" aria-describedby="testimony-hint testimony-count testimony-error"></textarea>
+              <p class="field__foot"><span>Saved in this browser tab until you submit.</span><span class="field__count" id="testimony-count" aria-live="polite"></span></p>
+              <p class="field__error" id="testimony-error" hidden></p>
+            </div>
+
+            <div class="field files">
+              <span class="field__label" id="files-label">Add images, audio or video (optional)</span>
+              <p class="field__hint" id="files-hint">Up to 5 files, 50 MB each. Avoid faces or names that could identify you or others.</p>
+              <input class="visually-hidden files__input" type="file" id="f-files" name="files" multiple accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,audio/mpeg,audio/mp4,audio/x-m4a,audio/wav,audio/webm,audio/ogg,video/mp4,video/quicktime,video/webm" aria-labelledby="files-label" aria-describedby="files-hint files-error" />
+              <label class="ink-button files__pick" for="f-files"><svg class="ink-box" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-3 4 C 28 1.5, 66 5.5, 102 2" /><path d="M-1 97 C 30 99.5, 72 95, 104 98.5" /><path d="M2 -7 C 0.6 30, 3.2 68, 1.6 106" /><path class="ink-box__heavy" d="M98.4 -10 C 99.6 28, 97.2 70, 98.8 112" /></svg><span>Choose files</span></label>
+              <ul class="files__list"></ul>
+              <p class="field__error" id="files-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label class="check"><input type="checkbox" name="hasCode" /><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 3.6 C 9 3.3, 15 3.7, 20.2 3.5 C 20.5 9, 20.3 14.6, 20.5 20.3 C 15 20.6, 9.4 20.3, 3.8 20.5 C 3.5 15, 3.8 9.2, 3.6 4.4" /><path class="tick__mark" pathLength="1" d="M7.4 12.4 C 8.6 13.6, 9.8 15, 10.8 16.4 C 12.8 12.6, 15.2 9.2, 18.6 6" /></svg><span><span class="check__title">I have a participant code</span><span class="field__hint">Links this to your earlier stories.</span></span></label>
+              <div class="field field--code" data-when="hasCode" hidden>
+                <label class="field__label" for="f-participantCode">Participant code</label>
+                <input class="input" id="f-participantCode" name="participantCode" autocomplete="off" spellcheck="false" maxlength="40" placeholder="HARF-7K2M-QX9D-4TPA" aria-describedby="code-hint code-error" />
+                <p class="field__hint" id="code-hint">Codes look like HARF-7K2M-QX9D-4TPA.</p>
+                <p class="field__error" id="code-error" hidden></p>
+              </div>
+            </div>
+
+            <p class="share-note"><svg class="share-note__star" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -11 L1.9 -1.9 L11 0 L1.9 1.9 L0 11 L-1.9 1.9 L-11 0 L-1.9 -1.9 Z"/></svg><span>Your story doesn't have to be your final word. You can return to it later, reflect on what has changed, and add a new chapter. Your original account will remain part of the archive.</span></p>
+            <div class="step__actions">
+              <button type="button" class="ink-button ink-button--solid" data-go="context"><svg class="ink-box" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-3 4 C 28 1.5, 66 5.5, 102 2" /><path d="M-1 97 C 30 99.5, 72 95, 104 98.5" /><path d="M2 -7 C 0.6 30, 3.2 68, 1.6 106" /><path class="ink-box__heavy" d="M98.4 -10 C 99.6 28, 97.2 70, 98.8 112" /></svg><span>Continue</span></button>
+            </div>
+          </section>
+
+          <!-- 2. Contexto: tudo opcional -->
+          <section class="step" data-step="context" aria-labelledby="step-context" hidden>
+            <h2 class="step__title" id="step-context" tabindex="-1">A little context</h2>
+            <p class="step__lead">All optional. Skip anything. No names.</p>
+
+            <h3 class="group__title">About you</h3>
+            <fieldset class="field" data-field="ageRange">
+            <legend class="field__label">Age range</legend>
+            <div class="chips"><label class="chip"><input type="radio" name="ageRange" value="18–24" /><span>18–24</span></label><label class="chip"><input type="radio" name="ageRange" value="25–34" /><span>25–34</span></label><label class="chip"><input type="radio" name="ageRange" value="35–44" /><span>35–44</span></label><label class="chip"><input type="radio" name="ageRange" value="45–54" /><span>45–54</span></label><label class="chip"><input type="radio" name="ageRange" value="55–64" /><span>55–64</span></label><label class="chip"><input type="radio" name="ageRange" value="65+" /><span>65+</span></label></div>
+          </fieldset>
+            <fieldset class="field" data-field="gender">
+            <legend class="field__label">Gender</legend>
+            <div class="chips"><label class="chip"><input type="radio" name="gender" value="Woman" /><span>Woman</span></label><label class="chip"><input type="radio" name="gender" value="Man" /><span>Man</span></label><label class="chip"><input type="radio" name="gender" value="Non-binary" /><span>Non-binary</span></label><label class="chip"><input type="radio" name="gender" value="Self-describe" /><span>Self-describe</span></label></div>
+            <div class="field" data-when="gender=Self-describe" hidden>
+            <label class="field__label" for="f-genderSelf">Gender, self-described</label>
+            <input class="input" id="f-genderSelf" name="genderSelf" type="text" maxlength="120" autocomplete="off" placeholder="In your own words" />
+          </div>
+          </fieldset>
+            <div class="fields-row">
+            <div class="field">
+            <label class="field__label" for="f-countryNow">Which country are you in right now?</label>
+            <input class="input" id="f-countryNow" name="countryNow" type="text" maxlength="120" autocomplete="off" list="harf-countries" />
+          </div>
+            <div class="field">
+            <label class="field__label" for="f-countryOfBirth">Country of birth</label>
+            <input class="input" id="f-countryOfBirth" name="countryOfBirth" type="text" maxlength="120" autocomplete="off" list="harf-countries" />
+          </div>
+            </div>
+            <div class="fields-row">
+            <div class="field">
+            <label class="field__label" for="f-firstLanguage">First language (or languages)</label>
+            <input class="input" id="f-firstLanguage" name="firstLanguage" type="text" maxlength="120" autocomplete="off" placeholder="Portuguese, English" />
+          </div>
+            <div class="field">
+            <label class="field__label" for="f-academicStage">Academic stage</label>
+            <span class="select"><select class="input" id="f-academicStage" name="academicStage"><option value="">Prefer not to say</option><option>Undergraduate</option><option>Master&#x27;s</option><option>PhD</option><option>Postdoc</option><option>Faculty</option><option>Staff</option><option>Not in academia</option></select></span>
+          </div>
+            </div>
+            <div class="field">
+            <label class="field__label" for="f-field">Field of study or work</label>
+            <input class="input" id="f-field" name="field" type="text" maxlength="120" autocomplete="off" placeholder="Philosophy, Nursing, Software" />
+          </div>
+            <fieldset class="field" data-field="relationship">
+            <legend class="field__label">Your relationship with AI</legend>
+            <div class="chips"><label class="chip"><input type="radio" name="relationship" value="Student" /><span>Student</span></label><label class="chip"><input type="radio" name="relationship" value="Educator" /><span>Educator</span></label><label class="chip"><input type="radio" name="relationship" value="Researcher" /><span>Researcher</span></label><label class="chip"><input type="radio" name="relationship" value="Professional" /><span>Professional</span></label><label class="chip"><input type="radio" name="relationship" value="Other" /><span>Other</span></label></div>
+          </fieldset>
+            <datalist id="harf-countries"><option value="Afghanistan"></option><option value="Albania"></option><option value="Algeria"></option><option value="Andorra"></option><option value="Angola"></option><option value="Antigua and Barbuda"></option><option value="Argentina"></option><option value="Armenia"></option><option value="Australia"></option><option value="Austria"></option><option value="Azerbaijan"></option><option value="Bahamas"></option><option value="Bahrain"></option><option value="Bangladesh"></option><option value="Barbados"></option><option value="Belarus"></option><option value="Belgium"></option><option value="Belize"></option><option value="Benin"></option><option value="Bhutan"></option><option value="Bolivia"></option><option value="Bosnia and Herzegovina"></option><option value="Botswana"></option><option value="Brazil"></option><option value="Brunei"></option><option value="Bulgaria"></option><option value="Burkina Faso"></option><option value="Burundi"></option><option value="Cabo Verde"></option><option value="Cambodia"></option><option value="Cameroon"></option><option value="Canada"></option><option value="Central African Republic"></option><option value="Chad"></option><option value="Chile"></option><option value="China"></option><option value="Colombia"></option><option value="Comoros"></option><option value="Congo"></option><option value="Costa Rica"></option><option value="Côte d’Ivoire"></option><option value="Croatia"></option><option value="Cuba"></option><option value="Cyprus"></option><option value="Czechia"></option><option value="Democratic Republic of the Congo"></option><option value="Denmark"></option><option value="Djibouti"></option><option value="Dominica"></option><option value="Dominican Republic"></option><option value="Ecuador"></option><option value="Egypt"></option><option value="El Salvador"></option><option value="Equatorial Guinea"></option><option value="Eritrea"></option><option value="Estonia"></option><option value="Eswatini"></option><option value="Ethiopia"></option><option value="Fiji"></option><option value="Finland"></option><option value="France"></option><option value="Gabon"></option><option value="Gambia"></option><option value="Georgia"></option><option value="Germany"></option><option value="Ghana"></option><option value="Greece"></option><option value="Grenada"></option><option value="Guatemala"></option><option value="Guinea"></option><option value="Guinea-Bissau"></option><option value="Guyana"></option><option value="Haiti"></option><option value="Honduras"></option><option value="Hong Kong"></option><option value="Hungary"></option><option value="Iceland"></option><option value="India"></option><option value="Indonesia"></option><option value="Iran"></option><option value="Iraq"></option><option value="Ireland"></option><option value="Israel"></option><option value="Italy"></option><option value="Jamaica"></option><option value="Japan"></option><option value="Jordan"></option><option value="Kazakhstan"></option><option value="Kenya"></option><option value="Kiribati"></option><option value="Kosovo"></option><option value="Kuwait"></option><option value="Kyrgyzstan"></option><option value="Laos"></option><option value="Latvia"></option><option value="Lebanon"></option><option value="Lesotho"></option><option value="Liberia"></option><option value="Libya"></option><option value="Liechtenstein"></option><option value="Lithuania"></option><option value="Luxembourg"></option><option value="Madagascar"></option><option value="Malawi"></option><option value="Malaysia"></option><option value="Maldives"></option><option value="Mali"></option><option value="Malta"></option><option value="Marshall Islands"></option><option value="Mauritania"></option><option value="Mauritius"></option><option value="Mexico"></option><option value="Micronesia"></option><option value="Moldova"></option><option value="Monaco"></option><option value="Mongolia"></option><option value="Montenegro"></option><option value="Morocco"></option><option value="Mozambique"></option><option value="Myanmar"></option><option value="Namibia"></option><option value="Nauru"></option><option value="Nepal"></option><option value="Netherlands"></option><option value="New Zealand"></option><option value="Nicaragua"></option><option value="Niger"></option><option value="Nigeria"></option><option value="North Korea"></option><option value="North Macedonia"></option><option value="Norway"></option><option value="Oman"></option><option value="Pakistan"></option><option value="Palau"></option><option value="Palestine"></option><option value="Panama"></option><option value="Papua New Guinea"></option><option value="Paraguay"></option><option value="Peru"></option><option value="Philippines"></option><option value="Poland"></option><option value="Portugal"></option><option value="Puerto Rico"></option><option value="Qatar"></option><option value="Romania"></option><option value="Russia"></option><option value="Rwanda"></option><option value="Saint Kitts and Nevis"></option><option value="Saint Lucia"></option><option value="Saint Vincent and the Grenadines"></option><option value="Samoa"></option><option value="San Marino"></option><option value="São Tomé and Príncipe"></option><option value="Saudi Arabia"></option><option value="Senegal"></option><option value="Serbia"></option><option value="Seychelles"></option><option value="Sierra Leone"></option><option value="Singapore"></option><option value="Slovakia"></option><option value="Slovenia"></option><option value="Solomon Islands"></option><option value="Somalia"></option><option value="South Africa"></option><option value="South Korea"></option><option value="South Sudan"></option><option value="Spain"></option><option value="Sri Lanka"></option><option value="Sudan"></option><option value="Suriname"></option><option value="Sweden"></option><option value="Switzerland"></option><option value="Syria"></option><option value="Taiwan"></option><option value="Tajikistan"></option><option value="Tanzania"></option><option value="Thailand"></option><option value="Timor-Leste"></option><option value="Togo"></option><option value="Tonga"></option><option value="Trinidad and Tobago"></option><option value="Tunisia"></option><option value="Türkiye"></option><option value="Turkmenistan"></option><option value="Tuvalu"></option><option value="Uganda"></option><option value="Ukraine"></option><option value="United Arab Emirates"></option><option value="United Kingdom"></option><option value="United States"></option><option value="Uruguay"></option><option value="Uzbekistan"></option><option value="Vanuatu"></option><option value="Vatican City"></option><option value="Venezuela"></option><option value="Vietnam"></option><option value="Yemen"></option><option value="Zambia"></option><option value="Zimbabwe"></option></datalist>
+
+            <h3 class="group__title">Your AI use</h3>
+            <div class="fields-row">
+            <div class="field">
+            <label class="field__label" for="f-mainAiTool">Your main AI tool</label>
+            <span class="select"><select class="input" id="f-mainAiTool" name="mainAiTool"><option value="">Prefer not to say</option><option>ChatGPT (OpenAI)</option><option>Claude (Anthropic)</option><option>Gemini (Google)</option><option>DeepSeek</option><option>Copilot (Microsoft)</option><option>Meta AI</option><option>Perplexity</option><option>Grok (xAI)</option><option>Le Chat (Mistral)</option><option>Qwen (Alibaba)</option><option>Other</option><option>I don&#x27;t use AI</option></select></span>
+          </div>
+            <div class="field">
+            <label class="field__label" for="f-aiUseFrequency">How often do you use AI?</label>
+            <span class="select"><select class="input" id="f-aiUseFrequency" name="aiUseFrequency"><option value="">Prefer not to say</option><option>Several times a day</option><option>About daily</option><option>A few times a week</option><option>A few times a month</option><option>Rarely</option><option>Never</option></select></span>
+          </div>
+            </div>
+            <fieldset class="field" data-field="otherAiTools">
+            <legend class="field__label">Other AI tools you use (choose any)</legend>
+            <div class="chips"><label class="chip"><input type="checkbox" name="otherAiTools" value="ChatGPT (OpenAI)" /><span>ChatGPT (OpenAI)</span></label><label class="chip"><input type="checkbox" name="otherAiTools" value="Claude (Anthropic)" /><span>Claude (Anthropic)</span></label><label class="chip"><input type="checkbox" name="otherAiTools" value="Gemini (Google)" /><span>Gemini (Google)</span></label><label class="chip"><input type="checkbox" name="otherAiTools" value="DeepSeek" /><span>DeepSeek</span></label><label class="chip"><input type="checkbox" name="otherAiTools" value="Copilot (Microsoft)" /><span>Copilot (Microsoft)</span></label><label class="chip"><input type="checkbox" name="otherAiTools" value="Meta AI" /><span>Meta AI</span></label><label class="chip"><input type="checkbox" name="otherAiTools" value="Perplexity" /><span>Perplexity</span></label><label class="chip"><input type="checkbox" name="otherAiTools" value="Grok (xAI)" /><span>Grok (xAI)</span></label><label class="chip"><input type="checkbox" name="otherAiTools" value="Le Chat (Mistral)" /><span>Le Chat (Mistral)</span></label><label class="chip"><input type="checkbox" name="otherAiTools" value="Qwen (Alibaba)" /><span>Qwen (Alibaba)</span></label><label class="chip"><input type="checkbox" name="otherAiTools" value="Other" /><span>Other</span></label></div>
+          </fieldset>
+            <fieldset class="field" data-field="aiUseDuration">
+            <legend class="field__label">How long have you used AI tools?</legend>
+            <div class="chips"><label class="chip"><input type="radio" name="aiUseDuration" value="Under 6 months" /><span>Under 6 months</span></label><label class="chip"><input type="radio" name="aiUseDuration" value="6–12 months" /><span>6–12 months</span></label><label class="chip"><input type="radio" name="aiUseDuration" value="1–2 years" /><span>1–2 years</span></label><label class="chip"><input type="radio" name="aiUseDuration" value="2+ years" /><span>2+ years</span></label></div>
+          </fieldset>
+            <fieldset class="field" data-field="aiUses">
+            <legend class="field__label">What do you mainly use AI for? (choose any)</legend>
+            <div class="chips"><label class="chip"><input type="checkbox" name="aiUses" value="Writing" /><span>Writing</span></label><label class="chip"><input type="checkbox" name="aiUses" value="Studying" /><span>Studying</span></label><label class="chip"><input type="checkbox" name="aiUses" value="Research and reading" /><span>Research and reading</span></label><label class="chip"><input type="checkbox" name="aiUses" value="Coding" /><span>Coding</span></label><label class="chip"><input type="checkbox" name="aiUses" value="Brainstorming" /><span>Brainstorming</span></label><label class="chip"><input type="checkbox" name="aiUses" value="Work tasks" /><span>Work tasks</span></label><label class="chip"><input type="checkbox" name="aiUses" value="Conversation or support" /><span>Conversation or support</span></label><label class="chip"><input type="checkbox" name="aiUses" value="Other" /><span>Other</span></label></div>
+          </fieldset>
+            <fieldset class="field" data-field="feelings">
+            <legend class="field__label">How do you feel about AI? (choose any)</legend>
+            <div class="chips"><label class="chip"><input type="checkbox" name="feelings" value="Excited" /><span>Excited</span></label><label class="chip"><input type="checkbox" name="feelings" value="Empowered" /><span>Empowered</span></label><label class="chip"><input type="checkbox" name="feelings" value="Curious" /><span>Curious</span></label><label class="chip"><input type="checkbox" name="feelings" value="Anxious" /><span>Anxious</span></label><label class="chip"><input type="checkbox" name="feelings" value="Overwhelmed" /><span>Overwhelmed</span></label><label class="chip"><input type="checkbox" name="feelings" value="Dependent" /><span>Dependent</span></label><label class="chip"><input type="checkbox" name="feelings" value="Conflicted" /><span>Conflicted</span></label><label class="chip"><input type="checkbox" name="feelings" value="Skeptical" /><span>Skeptical</span></label><label class="chip"><input type="checkbox" name="feelings" value="Other" /><span>Other</span></label></div>
+            <div class="field" data-when="feelings=Other" hidden>
+            <label class="field__label" for="f-feelingOther">Other feeling</label>
+            <input class="input" id="f-feelingOther" name="feelingOther" type="text" maxlength="120" autocomplete="off" placeholder="In your own words" />
+          </div>
+          </fieldset>
+
+            <div class="step__actions">
+              <button type="button" class="link-button step__back" data-go="story">Back</button>
+              <button type="button" class="ink-button ink-button--solid" data-go="choices"><svg class="ink-box" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-3 4 C 28 1.5, 66 5.5, 102 2" /><path d="M-1 97 C 30 99.5, 72 95, 104 98.5" /><path d="M2 -7 C 0.6 30, 3.2 68, 1.6 106" /><path class="ink-box__heavy" d="M98.4 -10 C 99.6 28, 97.2 70, 98.8 112" /></svg><span>Continue</span></button>
+            </div>
+          </section>
+
+          <!-- 3. Escolhas: o que o Harf pode fazer com a história -->
+          <section class="step" data-step="choices" aria-labelledby="step-choices" hidden>
+            <h2 class="step__title" id="step-choices" tabindex="-1">How may we use it?</h2>
+            <p class="step__lead">The first two are required. Read the <a href="privacy.html">privacy notice</a>.</p>
+            <div class="consents">
+          <label class="consent">
+            <input type="checkbox" name="consentResearch" /><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 3.6 C 9 3.3, 15 3.7, 20.2 3.5 C 20.5 9, 20.3 14.6, 20.5 20.3 C 15 20.6, 9.4 20.3, 3.8 20.5 C 3.5 15, 3.8 9.2, 3.6 4.4" /><path class="tick__mark" pathLength="1" d="M7.4 12.4 C 8.6 13.6, 9.8 15, 10.8 16.4 C 12.8 12.6, 15.2 9.2, 18.6 6" /></svg>
+            <span class="consent__text"><span class="consent__title">Store and analyze my contribution<span class="consent__tag consent__tag--required">Required</span></span><span class="consent__body">I am 18 or older, and I agree that HARF may store my contribution and analyze it for the research purposes described in the privacy notice. This is required to submit.</span></span>
+          </label>
+          <label class="consent">
+            <input type="checkbox" name="consentReview" /><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 3.6 C 9 3.3, 15 3.7, 20.2 3.5 C 20.5 9, 20.3 14.6, 20.5 20.3 C 15 20.6, 9.4 20.3, 3.8 20.5 C 3.5 15, 3.8 9.2, 3.6 4.4" /><path class="tick__mark" pathLength="1" d="M7.4 12.4 C 8.6 13.6, 9.8 15, 10.8 16.4 C 12.8 12.6, 15.2 9.2, 18.6 6" /></svg>
+            <span class="consent__text"><span class="consent__title">Reviewed before publication<span class="consent__tag consent__tag--required">Required</span></span><span class="consent__body">I understand that every story is reviewed before publication, and that submitting does not guarantee it will be published. This is required to submit.</span></span>
+          </label>
+          <label class="consent">
+            <input type="checkbox" name="consentPublish" /><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 3.6 C 9 3.3, 15 3.7, 20.2 3.5 C 20.5 9, 20.3 14.6, 20.5 20.3 C 15 20.6, 9.4 20.3, 3.8 20.5 C 3.5 15, 3.8 9.2, 3.6 4.4" /><path class="tick__mark" pathLength="1" d="M7.4 12.4 C 8.6 13.6, 9.8 15, 10.8 16.4 C 12.8 12.6, 15.2 9.2, 18.6 6" /></svg>
+            <span class="consent__text"><span class="consent__title">Publish an anonymized excerpt<span class="consent__tag">Optional</span></span><span class="consent__body">HARF may publish an anonymized excerpt of my contribution in the Living Archive after editorial review. Nothing is published automatically.</span></span>
+          </label>
+          <label class="consent">
+            <input type="checkbox" name="consentContact" /><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 3.6 C 9 3.3, 15 3.7, 20.2 3.5 C 20.5 9, 20.3 14.6, 20.5 20.3 C 15 20.6, 9.4 20.3, 3.8 20.5 C 3.5 15, 3.8 9.2, 3.6 4.4" /><path class="tick__mark" pathLength="1" d="M7.4 12.4 C 8.6 13.6, 9.8 15, 10.8 16.4 C 12.8 12.6, 15.2 9.2, 18.6 6" /></svg>
+            <span class="consent__text"><span class="consent__title">Contact me for an interview<span class="consent__tag">Optional</span></span><span class="consent__body">HARF may contact me about a future interview. My contact details are stored separately from my testimony and never published.</span></span>
+          </label>
+            </div>
+            <div class="contact-fields" data-when="consentContact" hidden>
+              <div class="field">
+            <label class="field__label" for="f-email">Email</label>
+            <input class="input" id="f-email" name="email" type="email" maxlength="200" autocomplete="email" />
+          </div>
+              <div class="field">
+            <label class="field__label" for="f-contactName">Name or initials (optional)</label>
+            <input class="input" id="f-contactName" name="contactName" type="text" maxlength="120" autocomplete="off" />
+          </div>
+            </div>
+            <!-- campo escondido contra robôs: pessoas não veem nem preenchem -->
+            <div class="visually-hidden" aria-hidden="true">
+              <label for="f-website">Website</label>
+              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <p class="field__error" id="choices-error" hidden></p>
+            <div class="step__actions">
+              <button type="button" class="link-button step__back" data-go="context">Back</button>
+              <button type="submit" class="ink-button ink-button--solid share-form__submit"><svg class="ink-box" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-3 4 C 28 1.5, 66 5.5, 102 2" /><path d="M-1 97 C 30 99.5, 72 95, 104 98.5" /><path d="M2 -7 C 0.6 30, 3.2 68, 1.6 106" /><path class="ink-box__heavy" d="M98.4 -10 C 99.6 28, 97.2 70, 98.8 112" /></svg><span>Submit testimony</span></button>
+            </div>
+            <p class="step__small">Consent version <span data-consent-version>2026-11-18.v4</span></p>
+          </section>
+
+          <!-- depois do envio -->
+          <section class="step step--done" data-step="done" aria-labelledby="step-done" hidden>
+            <h2 class="step__title" id="step-done" tabindex="-1">Thank you for sharing your story</h2>
+            <p class="step__lead">An editor reads every story before anything is published, and nothing is published automatically.</p>
+            <div class="code-card">
+              <p class="code-card__label">Your participant code</p>
+              <p class="code-card__code"></p>
+              <button type="button" class="link-button code-card__copy">Copy code</button>
+              <p class="code-card__note">Use this code whenever you share again, so your stories stay connected without your name. We can't recover it for you.</p>
+            </div>
+            <p class="share-demo" hidden>This prototype doesn't send stories anywhere yet, so nothing left your browser.</p>
+            <div class="step__actions">
+              <button type="button" class="link-button" data-restart>Share another story</button>
+              <a class="ink-button ink-button--solid" href="archive.html"><svg class="ink-box" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-3 4 C 28 1.5, 66 5.5, 102 2" /><path d="M-1 97 C 30 99.5, 72 95, 104 98.5" /><path d="M2 -7 C 0.6 30, 3.2 68, 1.6 106" /><path class="ink-box__heavy" d="M98.4 -10 C 99.6 28, 97.2 70, 98.8 112" /></svg><span>Explore the Living Archive</span></a>
+            </div>
+          </section>
+        </form>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <a class="site-footer__logo" href="./" aria-label="HARF, home">
+          <img src="src/harf-marca%20copy/logos/simbolo/svg/harf-simbolo-ferrugem-clara.svg" alt="" width="681" height="687" />
+        </a>
+        <nav class="site-footer__nav" aria-label="Footer">
+          <ul>
+            <li><a href="share.html" aria-current="page">Share</a></li>
+            <li><a href="archive.html">Living Archive</a></li>
+            <li><a href="timeline.html">Timeline</a></li>
+            <li><a href="./#about">About</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="https://harf.media/admin/">Editors</a></li>
+          </ul>
+        </nav>
+        <div class="site-footer__contact">
+          <!-- Contato e redes: quando houver os endereços, troque role="link" aria-disabled="true" por href="…"
+               (mailto:… no Get in touch) e rode python3 scripts/build-pages.py. Símbolos oficiais, do Simple Icons (CC0). -->
+          <a class="site-footer__touch" role="link" aria-disabled="true">Get in touch</a>
+          <ul class="site-footer__social">
+            <li>
+              <a role="link" aria-disabled="true" aria-label="HARF on X">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" /></svg>
+              </a>
+            </li>
+            <li>
+              <a role="link" aria-disabled="true" aria-label="HARF on Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" /></svg>
+              </a>
+            </li>
+            <li>
+              <a role="link" aria-disabled="true" aria-label="HARF on Facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" /></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <p class="site-footer__small">© <span class="site-footer__year">2026</span> HARF, Human Agency, Reasoning &amp; Futures</p>
+      </div>
+    </footer>
+  </body>
+</html>

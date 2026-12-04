@@ -1,89 +1,43 @@
-# HARF — Human Agency, Reasoning & Futures
+# HARF: Human Agency, Reasoning & Futures
 
-A Living Memory of the AI transition: a platform where people share how AI is changing the way they think, learn,
-work and feel, and where HARF editors review, theme and publish anonymized excerpts.
+Site estático em HTML, CSS e JavaScript, sem framework. O Vite só junta os arquivos para publicar.
 
-**Live:** https://harf.media (also https://www.harf.media and https://main.d1teugon3t49oi.amplifyapp.com). The archive currently holds fictional sample entries.
+## Ver enquanto edita
 
-## What's here
+- Live Server (VS Code): abra a pasta e acesse `http://127.0.0.1:5500/`.
+- Ou: `npm install` e depois `npm run dev`.
 
-| Route | Purpose |
-| --- | --- |
-| `/` | Landing page: the idea, three actions, Question of the Week, archive preview |
-| `/share/` | Story in three steps: opening question and a specific moment → optional context → consent. Ends with a thank-you, a reflection, a short analysis (word-list tone, community charts) and an optional six-month invitation |
-| `/share/?weekly=<id>` | Respond to the Question of the Week |
-| `/archive/` | Published excerpts, filterable by theme |
-| `/survey/` | The existing Tally questionnaire, unchanged; HARF's thank-you appears when it's submitted |
-| `/privacy/`, `/about/` | Privacy notice with a withdrawal form; About with the founder |
-| `/admin/` | Editors only: review, theme, publish and feature excerpts, Question of the Week, withdrawal requests, analytics, CSV/JSON export |
+Depois de mudar o `<head>`, o cabeçalho ou o rodapé de `index.html`, rode
+`python3 scripts/build-pages.py`. Ele copia essas partes para as outras páginas (arquivo, timeline,
+compartilhar e privacidade).
 
-## Stack
+## Publicação em harf.media
 
-- **Frontend:** Next.js 16 (App Router, static export), React 19, Tailwind CSS 4 — hosted on **AWS Amplify Hosting**
-- **Backend:** **AWS Amplify Gen 2** → AppSync GraphQL API + **DynamoDB** tables, two Lambda functions, Cognito
-- Region `us-east-2`, Amplify app `d1teugon3t49oi`, branch `main`
+O workflow de produção roda quando um commit entra na branch `main` de
+`thechenyuzhang/project-HARF`. Ele publica o site no aplicativo AWS Amplify que atende
+`harf.media` e `www.harf.media`. O pacote de produção inclui o painel dos editores
+em `/admin/` e o questionário em `/survey/`, compilados a partir de [legacy/](legacy/).
+O banco de dados e as contas de editores continuam no backend existente.
 
-## Data design
+## Compilar o MVP localmente
 
-```
-Testimony       private   original text (immutable), context, consent record + version, participantRef,
-                          editorial status, themes, notes, excerpt draft
-Contact         private   separate table; interview or six-month-revisit opt-ins (with remindAfter)
-WithdrawalRequest private removal requests from the privacy page
-AnalyticsEvent  private   anonymous usage events, auto-deleted after ~13 months (DynamoDB TTL)
-Excerpt         public    edited, anonymized excerpt; no link back to the private testimony
-WeeklyQuestion  public    Question of the Week, managed in the dashboard
-
-S3 bucket (Amplify Storage)
-uploads/        guests can write, never read; expires after 1 day
-media/<id>/     files accepted with a testimony; editors only
+```sh
+npm ci
+npm run build      # gera a pasta dist/
+npm run preview    # confere dist/ no navegador antes de publicar
 ```
 
-Rules enforced on the server, not just in the UI:
+Publique a pasta `dist/` em qualquer hospedagem de site estático (Netlify, Vercel, Cloudflare Pages,
+GitHub Pages, S3). Nas que se ligam ao repositório, o comando de build é `npm run build` e a pasta é
+`dist`. Os endereços são todos relativos, então o site funciona tanto na raiz de um domínio quanto
+numa subpasta. Os endereços do site antigo (`/share/`, `/archive/`, `/privacy/`, `/about/`) levam
+às páginas novas.
 
-- Participants submit as unauthenticated guests through `submitTestimony` (Lambda): validation, research consent
-  required, consent version checked, contact details written to the separate table only with contact consent.
-- Guests can read only `Excerpt` and `WeeklyQuestion`. They cannot read testimonies or contacts (`npm run check:access`).
-- Editors (Cognito group `ADMINS`) can read testimonies but **cannot modify** the original text, context or consent
-  fields (field-level authorization). They can edit status, themes, notes and the excerpt draft.
-- `publishExcerpt` refuses any testimony without publication consent, or withdrawn. Nothing is published automatically.
-- `removeTestimony` deletes a testimony together with its contact record and published excerpt.
-- **Longitudinal participation:** each submission returns a code like `HARF-7K2M-QX9D-4TPA`. Only its SHA-256 hash is
-  stored (`participantRef`, indexed), so a returning participant's entries are linked without identifying them.
-- **Attachments:** up to 5 images, audio or video files (50 MB each) per testimony. Files upload only when the
-  participant submits, after consent. `submitTestimony` checks each file's type and size and moves it to
-  `media/<testimonyId>/`, which only editors can read. The testimony stores just the keys.
-- **Analysis after a story:** `src/lib/tone.ts` reads tone from an English word list, in the browser for display and in
-  `submitTestimony` for the stored label. `communityStats` is the only guest route to other people's answers: it counts
-  people, drops groups under 5 and rounds to 5 (`src/lib/community.ts`).
-- Point-in-time recovery (35 days) is enabled on every table; the media bucket is versioned with old versions
-  expiring after 35 days. Self sign-up is disabled in Cognito.
+## Conteúdo e envio
 
-Shared vocabulary (themes, prompts, feelings, consent text and version) lives in `src/lib/harf.ts` and is used by
-both the site and the Lambda functions. **Bump `CONSENT_VERSION` whenever consent wording changes.**
-
-## Working on it
-
-```bash
-npm install
-AWS_PROFILE=chenyu npm run backend:outputs   # writes amplify_outputs.json for the deployed backend
-npm run dev                                  # http://localhost:3000, talks to the deployed backend
-```
-
-For an isolated personal backend instead: `AWS_PROFILE=chenyu npx ampx sandbox`.
-
-| Command | |
-| --- | --- |
-| `AWS_PROFILE=chenyu npm run deploy` | Deploy backend + site to Amplify (`scripts/deploy.sh`) |
-| `AWS_PROFILE=chenyu npm run invite-editor -- someone@example.org` | Create an editor; Cognito emails a temporary password |
-| `AWS_PROFILE=chenyu npm run seed` / `seed:remove` | Add / remove the fictional sample entries (all marked `synthetic`) |
-| `npm run check:access` | Verify guest access rules against the live API |
-| `npm run typecheck`, `npm run lint` | |
-
-`amplify.yml` is ready for when the GitHub repo is connected to the Amplify app for CI/CD deploys.
-
-## Before opening to real submissions
-
-- Finalize the privacy notice (`/privacy/`) and add a contact address for removal requests.
-- Run `npm run seed:remove` to delete the fictional samples. (A "testing preview" banner can be shown by building with `NEXT_PUBLIC_HARF_PREVIEW=true`.)
-- Consider AWS WAF rate limiting on the AppSync API, and a custom domain.
+- Histórias e eventos da Timeline vêm de `data/archive.json` e `data/timeline.json`, que hoje têm
+  dados de exemplo. Cada página checa de novo a cada 60 segundos.
+- O formulário de compartilhar e o pedido de remoção ficam em modo de prévia (nada é enviado) até
+  existir uma API na meta `harf-submit` de `index.html`.
+- O formato dos dados e do envio está em [`data/README.md`](data/README.md).
+- O contato e as redes do rodapé ainda não têm endereço: ver o comentário no rodapé de `index.html`.

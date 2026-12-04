@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 133 681 687" width="681" height="687" role="img" aria-label="HARF symbol">
+<title>HARF symbol</title>
+<defs>
+<path id="fillshape" d="M 162 278 L 594 278 A 375 375 0 0 1 642 304 L 642 770 A 30 30 0 0 1 612 800 L 150 800 A 30 30 0 0 1 120 770 L 120 317 A 441 441 0 0 1 162 278 Z"/>
+<clipPath id="fillclip"><use href="#fillshape"/></clipPath>
+<clipPath id="frameclip"><path clip-rule="evenodd" d="M 236 153 H 761 V 680 H 236 Z M 284 201 H 713 V 632 H 284 Z"/></clipPath>
+<g id="tripod"><line x1="400" y1="540" x2="400" y2="830"/><line x1="400" y1="600" x2="240" y2="830"/><line x1="400" y1="600" x2="540" y2="830"/><rect x="386" y="490" width="28" height="70" rx="4"/><rect x="384" y="586" width="32" height="28" rx="4"/></g>
+<g id="scope" transform="translate(419 483) rotate(27.3) scale(0.78)"><rect x="-345" y="-42" width="80" height="84" rx="10"/><rect x="-300" y="-34" width="370" height="68" rx="6"/><rect x="40" y="-38" width="26" height="76" rx="4"/><rect x="60" y="-24" width="150" height="48" rx="4"/><rect x="205" y="-17" width="60" height="34" rx="4"/><rect x="262" y="-12" width="34" height="24" rx="3"/><rect x="274" y="-52" width="22" height="44" rx="3"/><rect x="268" y="-62" width="34" height="14" rx="3"/><rect x="70" y="-52" width="120" height="16" rx="4"/><rect x="95" y="-38" width="10" height="16"/><rect x="158" y="-38" width="10" height="16"/></g>
+<!-- One-colour symbol: the mask keeps white and cuts black, so the lines are real transparent cut-outs -->
+<mask id="knock" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
+<rect x="0" y="0" width="1000" height="1000" fill="#000"/>
+<use href="#fillshape" fill="#fff"/>
+<g clip-path="url(#fillclip)" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 407 820 C 407 770 393 770 393 720 S 407 670 407 620 A 33 33 0 0 1 473 620 C 473 670 459 670 459 720 S 473 770 473 820"/>
+<path stroke-dasharray="330 30 2000" d="M 374 820 C 374 770 360 770 360 720 S 374 670 374 620 A 66 66 0 0 1 506 620 C 506 670 492 670 492 720 S 506 770 506 820"/>
+<path stroke-dasharray="150 30 420 30 2000" d="M 341 820 C 341 770 327 770 327 720 S 341 670 341 620 A 99 99 0 0 1 539 620 C 539 670 525 670 525 720 S 539 770 539 820"/>
+<path stroke-dasharray="470 30 2000" d="M 308 820 C 308 770 294 770 294 720 S 308 670 308 620 A 132 132 0 0 1 572 620 C 572 670 558 670 558 720 S 572 770 572 820"/>
+<path stroke-dasharray="260 30 380 30 2000" d="M 275 820 C 275 770 261 770 261 720 S 275 670 275 620 A 165 165 0 0 1 605 620 C 605 670 591 670 591 720 S 605 770 605 820"/>
+<path stroke-dasharray="560 30 300 30 2000" d="M 242 820 C 242 770 228 770 228 720 S 242 670 242 620 A 198 198 0 0 1 638 620 C 638 670 624 670 624 720 S 638 770 638 820"/>
+<path stroke-dasharray="340 30 520 30 2000" d="M 209 820 C 209 770 195 770 195 720 S 209 670 209 620 A 231 231 0 0 1 671 620"/>
+<path stroke-dasharray="620 30 2000" d="M 176 820 C 176 770 162 770 162 720 S 176 670 176 620 A 264 264 0 0 1 704 620"/>
+<path stroke-dasharray="420 30 360 30 2000" d="M 143 820 C 143 770 129 770 129 720 S 143 670 143 620 A 297 297 0 0 1 737 620"/>
+<path stroke-dasharray="300 30 2000" d="M 110 620 A 330 330 0 0 1 770 620"/>
+<path stroke-dasharray="520 30 2000" d="M 77 620 A 363 363 0 0 1 803 620"/>
+<path stroke-dasharray="380 30 2000" d="M 44 620 A 396 396 0 0 1 836 620"/>
+<path d="M 11 620 A 429 429 0 0 1 869 620"/>
+</g>
+<rect x="260" y="177" width="477" height="479" fill="none" stroke="#fff" stroke-width="48"/>
+<g clip-path="url(#fillclip)">
+<g fill="#000" stroke="#000" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><use href="#tripod"/><use href="#scope"/></g>
+<g fill="#fff" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><use href="#tripod"/></g>
+<g fill="#fff"><use href="#scope"/></g>
+<g clip-path="url(#frameclip)"><g fill="#000" stroke="#000" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><use href="#tripod"/><use href="#scope"/></g></g>
+</g>
+</mask>
+</defs>
+<rect x="0" y="0" width="1000" height="1000" fill="#FAF8F6" mask="url(#knock)"/>
+</svg>
