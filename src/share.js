@@ -1,7 +1,5 @@
-// Compartilhar uma história, em três etapas como no site antigo: a história, o contexto (opcional)
-// e as escolhas de consentimento. O rascunho fica guardado nesta aba até o envio; o envio vai para
-// a API configurada no <head> (submit.js).
-import { send, demo } from './submit.js';
+import { getHarfClient } from './harf-client.js';
+import { attachmentType, normalizeCode, PARTICIPANT_CODE, submitTestimony } from './submit.js';
 
 const form = document.querySelector('.share-form');
 
@@ -15,7 +13,6 @@ if (form) {
   const MAX_FILES = 5;
   const MAX_BYTES = 50 * 1024 * 1024;
   const TYPES = $('#f-files').accept.split(',');
-  const CODE = /^HARF-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/;
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const DRAFT = 'harf:share-draft';
   const ORDER = ['story', 'context', 'choices'];
@@ -23,9 +20,6 @@ if (form) {
 
   let step = 'story';
   let files = [];
-
-  // sem API configurada, quem chega já fica sabendo que nada será enviado
-  $('.preview-note').hidden = !demo;
 
   // --- mensagens de erro --------------------------------------------------------------------------
   const showError = (id, msg) => {
@@ -80,7 +74,7 @@ if (form) {
   // --- arquivos --------------------------------------------------------------------------------------
   const fileInput = $('#f-files');
   const sizeLabel = (b) => (b >= 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
-  const accepted = (f) => TYPES.includes(f.type) || (!f.type && /\.(heic|heif)$/i.test(f.name));
+  const accepted = (file) => TYPES.includes(attachmentType(file));
 
   function drawFiles() {
     $('.files__list').replaceChildren(...files.map((f, i) => {
@@ -108,19 +102,6 @@ if (form) {
     showError('files-error', problems.join(' '));
   });
 
-  // --- código de participante ------------------------------------------------------------------------
-  const normalizeCode = (v) => {
-    const raw = v.toUpperCase().replace(/[^A-Z0-9]/g, '');
-    const rest = raw.startsWith('HARF') ? raw.slice(4) : raw;
-    return rest.length === 12 ? `HARF-${rest.slice(0, 4)}-${rest.slice(4, 8)}-${rest.slice(8)}` : v.trim().toUpperCase();
-  };
-  const newCode = () => {
-    const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    const n = crypto.getRandomValues(new Uint32Array(12));
-    const s = [...n].map((x) => abc[x % abc.length]).join('');
-    return `HARF-${s.slice(0, 4)}-${s.slice(4, 8)}-${s.slice(8)}`;
-  };
-
   // --- respostas únicas podem ser desmarcadas (tudo no contexto é opcional) --------------------------
   let armed = null;
   form.addEventListener('pointerdown', (e) => {
@@ -147,7 +128,7 @@ if (form) {
     if (el.hasCode.checked) {
       const code = normalizeCode(el.participantCode.value);
       el.participantCode.value = code;
-      if (!CODE.test(code)) {
+      if (!PARTICIPANT_CODE.test(code)) {
         showError('code-error', 'That code doesn’t look right. Check it, or untick “I have a participant code”.');
         first ||= el.participantCode;
       } else showError('code-error', '');
@@ -204,83 +185,43 @@ if (form) {
   });
 
   // --- envio -------------------------------------------------------------------------------------------
-  const one = (name) => (el[name]?.value || '').trim() || null;
-  const many = (name) => $$(`input[name="${name}"]:checked`).map((i) => i.value);
-
-  function collect() {
-    const feelings = many('feelings');
-    return {
-      testimony: el.testimony.value.trim(),
-      noticedChange: one('noticedChange'),
-      firstNoticed: one('noticedChange') ? one('firstNoticed') : null,
-      prompt: one('prompt'),
-      participantCode: el.hasCode.checked ? normalizeCode(el.participantCode.value) : null,
-      context: {
-        ageRange: one('ageRange'),
-        gender: one('gender') === 'Self-describe' ? one('genderSelf') || 'Self-describe' : one('gender'),
-        countryNow: one('countryNow'),
-        countryOfBirth: one('countryOfBirth'),
-        firstLanguage: one('firstLanguage'),
-        academicStage: one('academicStage'),
-        field: one('field'),
-        relationship: one('relationship'),
-        mainAiTool: one('mainAiTool'),
-        aiUseFrequency: one('aiUseFrequency'),
-        otherAiTools: one('mainAiTool') === "I don't use AI" ? [] : many('otherAiTools'),
-        aiUseDuration: one('aiUseDuration'),
-        aiUses: many('aiUses'),
-        feelings,
-        feelingOther: feelings.includes('Other') ? one('feelingOther') : null,
-      },
-      consents: {
-        research: el.consentResearch.checked,
-        review: el.consentReview.checked,
-        publish: el.consentPublish.checked,
-        contact: el.consentContact.checked,
-        version: VERSION,
-      },
-      contact: el.consentContact.checked ? { email: one('email'), name: one('contactName') } : null,
-      language: navigator.language || null,
-    };
-  }
-
-  function finish(code, isDemo) {
-    $('.code-card__code').textContent = code;
-    $('.code-card__copy').textContent = 'Copy code';
-    $('.share-demo').hidden = !isDemo;
-    clearDraft();
-    go('done');
-  }
-
+  const submitButton = $('.share-form__submit');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (step !== 'choices') { next(); return; } // Enter num campo de texto: segue para a próxima etapa
+    if (submitButton.disabled || step === 'done') return;
+    if (step !== 'choices') { next(); return; }
     if (!checkChoices()) return;
-    const button = $('.share-form__submit');
-    const label = button.querySelector('span');
-    button.disabled = true;
+    const fields = new FormData(form);
+    const label = submitButton.querySelector('span');
+    submitButton.disabled = true;
     label.textContent = 'Submitting…';
+    form.inert = true;
     try {
-      const story = collect();
-      if (el.website.value) { finish(story.participantCode || newCode(), true); return; } // robô: finge que enviou
-      const body = new FormData();
-      body.append('story', JSON.stringify(story));
-      for (const f of files) body.append('files', f, f.name);
-      const res = await send('stories', body);
-      finish(res.participantCode || story.participantCode || newCode(), Boolean(res.demo));
-    } catch {
-      showError('choices-error', 'Something went wrong. Please try again.');
+      const client = await getHarfClient();
+      const result = await submitTestimony(client, fields, files, VERSION);
+      $('.code-card__code').textContent = result.participantCode;
+      $('.code-card__copy').textContent = 'Copy code';
+      clearDraft();
+      files = [];
+      form.reset();
+      form.inert = false;
+      go('done');
+    } catch (error) {
+      showError('choices-error', error?.message || 'HARF could not confirm the submission. Your draft is still here.');
     } finally {
-      button.disabled = false;
+      form.inert = false;
+      submitButton.disabled = false;
       label.textContent = 'Submit testimony';
     }
   });
+  submitButton.disabled = false;
 
   $('.code-card__copy').addEventListener('click', async (e) => {
+    const button = e.currentTarget;
     const code = $('.code-card__code').textContent;
     try {
       await navigator.clipboard.writeText(code);
-      e.currentTarget.textContent = 'Copied';
+      button.textContent = 'Copied';
     } catch {
       window.getSelection().selectAllChildren($('.code-card__code')); // sem acesso à área de transferência: seleciona para copiar à mão
     }
@@ -306,7 +247,7 @@ if (form) {
         if (f.type === 'checkbox' || f.type === 'radio') { if (f.checked) (values[f.name] ||= []).push(f.value); }
         else values[f.name] = f.value;
       }
-      sessionStorage.setItem(DRAFT, JSON.stringify({ step: step === 'done' ? 'story' : step, values }));
+      sessionStorage.setItem(DRAFT, JSON.stringify({ step: step === 'done' ? 'story' : step, values, consentVersion: VERSION }));
     } catch { /* sem armazenamento: o formulário funciona igual, só não guarda o rascunho */ }
   }
   function clearDraft() {
@@ -318,6 +259,7 @@ if (form) {
     if (!draft?.values) return;
     for (const f of form.elements) {
       if (!f.name || f.type === 'file' || !(f.name in draft.values)) continue;
+      if (f.name.startsWith('consent') && draft.consentVersion !== VERSION) continue;
       const v = draft.values[f.name];
       if (f.type === 'checkbox' || f.type === 'radio') f.checked = Array.isArray(v) && v.includes(f.value);
       else f.value = v;

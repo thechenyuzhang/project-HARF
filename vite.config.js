@@ -11,7 +11,13 @@ const redirect = (to) => `<!doctype html>
   <head>
     <meta charset="UTF-8" />
     <title>HARF</title>
-    <meta http-equiv="refresh" content="0; url=${to}" />
+    <script>
+      const target = new URL(${JSON.stringify(to)}, location.href);
+      target.search = location.search;
+      if (!target.hash) target.hash = location.hash;
+      location.replace(target.href);
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=${to}" /></noscript>
     <meta name="robots" content="noindex" />
   </head>
   <body>
@@ -20,9 +26,7 @@ const redirect = (to) => `<!doctype html>
 </html>
 `;
 
-// Cinco páginas. Os dados (data/*.json) são lidos pelo navegador enquanto o site roda, então vão
-// junto para a pasta publicada sem passar pelo empacotamento. base './': todos os endereços ficam
-// relativos, e o site funciona tanto na raiz de um domínio quanto numa subpasta.
+// A timeline é estática. O arquivo de depoimentos é lido do Amplify pelo navegador.
 export default defineConfig({
   base: './',
   build: {
@@ -39,8 +43,8 @@ export default defineConfig({
   plugins: [{
     name: 'harf-publish',
     closeBundle() {
-      // só os dados; o README é documentação interna e não vai para o site
-      cpSync(resolve(dir, 'data'), resolve(dir, 'dist/data'), { recursive: true, filter: (src) => !src.endsWith('README.md') });
+      mkdirSync(resolve(dir, 'dist/data'), { recursive: true });
+      cpSync(resolve(dir, 'data/timeline.json'), resolve(dir, 'dist/data/timeline.json'));
       for (const [path, to] of Object.entries(OLD_URLS)) {
         mkdirSync(resolve(dir, 'dist', path), { recursive: true });
         writeFileSync(resolve(dir, 'dist', path, 'index.html'), redirect(to));

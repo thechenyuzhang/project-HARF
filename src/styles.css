@@ -1854,3 +1854,10 @@ html.is-reading {
     transition: none;
   }
 }
+
+.constellation__stage[hidden], .featured[hidden], .theme-counts__title[hidden], .words[hidden] {
+  display: none;
+}
+
+.reader__body, .story__quote, .testimony__text { white-space: pre-line; }
+.reader__reflection, .story__reflection { margin-top: 1.2em; padding-left: 1em; border-left: 2px solid currentColor; }

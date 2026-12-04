@@ -5,12 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Share your story | HARF</title>
     <meta name="description" content="Tell HARF about a moment when AI changed how you think, work, create or see yourself. No name needed." />
-    <!-- De onde vêm os depoimentos e os eventos (troque pelo endereço da API quando houver) -->
-    <meta name="harf-archive" content="data/archive.json" />
     <meta name="harf-timeline" content="data/timeline.json" />
     <meta name="harf-refresh" content="60" />
-    <!-- Para onde vão as histórias novas e os pedidos de remoção. Vazio: modo de demonstração, nada sai do navegador -->
-    <meta name="harf-submit" content="" />
     <link rel="icon" type="image/svg+xml" href="src/harf-marca%20copy/logos/simbolo/svg/harf-simbolo-ferrugem.svg" />
     <link rel="apple-touch-icon" href="src/harf-marca%20copy/logos/simbolo/png/harf-simbolo-ferrugem-512.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -188,9 +184,9 @@
           <li class="steps__item" data-step="choices"><span class="steps__node" aria-hidden="true"></span>Your choices</li>
         </ol>
 
-        <form class="share-form" novalidate>
+        <form class="share-form" method="post" novalidate>
+          <noscript>Enable JavaScript to submit this form.</noscript>
           <svg class="ink-box" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-0.8 0.45 C 28 0.2, 66 0.6, 100.6 0.3" /><path d="M-0.4 99.6 C 30 99.85, 72 99.4, 101 99.75" /><path d="M0.55 -0.8 C 0.2 30, 0.85 68, 0.45 100.8" /><path class="ink-box__heavy" d="M99.5 -1.1 C 99.85 28, 99.2 70, 99.6 101.1" /></svg>
-          <p class="preview-note" hidden>This is a preview of the new site: you can try the form, but stories are not sent anywhere yet.</p>
 
           <!-- 1. A história -->
           <section class="step" data-step="story" aria-labelledby="step-story">
@@ -384,7 +380,7 @@
             <p class="field__error" id="choices-error" hidden></p>
             <div class="step__actions">
               <button type="button" class="link-button step__back" data-go="context">Back</button>
-              <button type="submit" class="ink-button ink-button--solid share-form__submit"><svg class="ink-box" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-3 4 C 28 1.5, 66 5.5, 102 2" /><path d="M-1 97 C 30 99.5, 72 95, 104 98.5" /><path d="M2 -7 C 0.6 30, 3.2 68, 1.6 106" /><path class="ink-box__heavy" d="M98.4 -10 C 99.6 28, 97.2 70, 98.8 112" /></svg><span>Submit testimony</span></button>
+              <button type="submit" disabled class="ink-button ink-button--solid share-form__submit"><svg class="ink-box" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-3 4 C 28 1.5, 66 5.5, 102 2" /><path d="M-1 97 C 30 99.5, 72 95, 104 98.5" /><path d="M2 -7 C 0.6 30, 3.2 68, 1.6 106" /><path class="ink-box__heavy" d="M98.4 -10 C 99.6 28, 97.2 70, 98.8 112" /></svg><span>Submit testimony</span></button>
             </div>
             <p class="step__small">Consent version <span data-consent-version>2026-11-18.v4</span></p>
           </section>
@@ -399,7 +395,6 @@
               <button type="button" class="link-button code-card__copy">Copy code</button>
               <p class="code-card__note">Use this code whenever you share again, so your stories stay connected without your name. We can't recover it for you.</p>
             </div>
-            <p class="share-demo" hidden>This prototype doesn't send stories anywhere yet, so nothing left your browser.</p>
             <div class="step__actions">
               <button type="button" class="link-button" data-restart>Share another story</button>
               <a class="ink-button ink-button--solid" href="archive.html"><svg class="ink-box" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-3 4 C 28 1.5, 66 5.5, 102 2" /><path d="M-1 97 C 30 99.5, 72 95, 104 98.5" /><path d="M2 -7 C 0.6 30, 3.2 68, 1.6 106" /><path class="ink-box__heavy" d="M98.4 -10 C 99.6 28, 97.2 70, 98.8 112" /></svg><span>Explore the Living Archive</span></a>

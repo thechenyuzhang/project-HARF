@@ -1,6 +1,6 @@
 // Leitura completa de um depoimento: uma folha de papel sobre a página escurecida.
 // Usada pela página inicial e pelo arquivo; a folha é criada na primeira vez que é aberta.
-import { monthYear } from './store.js';
+import { storyMeta } from './public-archive.js';
 
 const BOX = '<svg class="ink-box" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-3 4 C 28 1.5, 66 5.5, 102 2" /><path d="M-1 97 C 30 99.5, 72 95, 104 98.5" /><path d="M2 -7 C 0.6 30, 3.2 68, 1.6 106" /><path class="ink-box__heavy" d="M98.4 -10 C 99.6 28, 97.2 70, 98.8 112" /></svg>';
 // caminho resolvido a partir deste arquivo: funciona no Live Server, no Vite e no site publicado
@@ -8,6 +8,7 @@ const LOGO = new URL('./harf-marca copy/logos/simbolo/svg/harf-simbolo-ferrugem.
 const STAR = '<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -11 L1.9 -1.9 L11 0 L1.9 1.9 L0 11 L-1.9 1.9 L-11 0 L-1.9 -1.9 Z"/></svg>';
 
 let dialog;
+let currentId;
 
 function build() {
   dialog = document.createElement('dialog');
@@ -24,10 +25,11 @@ function build() {
       </button>
       <p class="reader__themes"></p>
       <h2 id="reader-title" class="reader__title"></h2>
+      <p class="reader__credit"></p>
       <p class="reader__meta"></p>
       <svg class="ink-rule" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 3.4 C 210 4.9, 380 2.6, 560 4.3 S 850 5.2, 998 3.6" /></svg>
       <div class="reader__body"></div>
-      <p class="reader__sample">Sample text written for this prototype, not a real testimony.</p>
+      <div class="reader__reflections"></div>
       <svg class="ink-rule" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 4.8 C 160 2.4, 330 3.2, 520 4.4 S 840 5.6, 998 3.2" /></svg>
       <footer class="reader__foot">
         <img src="${LOGO}" alt="" width="681" height="687" />
@@ -42,22 +44,55 @@ function build() {
   dialog.addEventListener('close', () => document.documentElement.classList.remove('is-reading'));
 }
 
-/** Abre a leitura completa. Sem texto longo, mostra o trecho curto como corpo. */
-export function openReader(t) {
-  if (!t) return;
-  if (!dialog) build();
+const element = (name, text) => Object.assign(document.createElement(name), { textContent: text });
+
+function bodyBlocks(body) {
+  return (body || []).map(block => {
+    if (block.startsWith('>')) return element('blockquote', block.replace(/^>\s?/gm, ''));
+    if (block.length < 70 && !/[.!?:;”"…]$/.test(block) && !block.includes('\n')) return element('h3', block);
+    return element('p', block);
+  });
+}
+
+function renderStory(t) {
   const $ = (s) => dialog.querySelector(s);
   const themes = $('.reader__themes');
   themes.replaceChildren();
   t.themes.forEach((name, i) => {
     if (i) themes.insertAdjacentHTML('beforeend', STAR);
-    themes.append(Object.assign(document.createElement('span'), { textContent: name }));
+    themes.append(element('span', name));
   });
-  $('.reader__title').textContent = t.text;
-  $('.reader__meta').textContent = [t.role, t.age, t.country, monthYear(t.date)].filter(Boolean).join(', ');
-  $('.reader__body').replaceChildren(...(t.body || []).map((para) => Object.assign(document.createElement('p'), { textContent: para })));
-  $('.reader__sample').hidden = !t.sample;
+  $('.reader__title').textContent = t.title || t.text;
+  $('.reader__credit').textContent = t.credit;
+  $('.reader__credit').hidden = !t.credit;
+  $('.reader__meta').textContent = storyMeta(t);
+  const content = bodyBlocks(t.body);
+  if (t.title) content.unshift(element('blockquote', t.text));
+  $('.reader__body').replaceChildren(...content);
+  $('.reader__reflections').replaceChildren(...t.reflections.map(reflection => {
+    const section = document.createElement('section');
+    section.className = 'reader__body reader__reflection';
+    section.append(element('h3', reflection.title || 'Later reflection'));
+    if (reflection.credit) section.append(element('p', reflection.credit));
+    section.append(element('p', storyMeta(reflection)), element('blockquote', reflection.text), ...bodyBlocks(reflection.body));
+    return section;
+  }));
+}
+
+export function openReader(t) {
+  if (!t) return;
+  if (!dialog) build();
+  currentId = t.id;
+  renderStory(t);
   document.documentElement.classList.add('is-reading');
-  dialog.showModal();
+  if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
+}
+
+// An open reader follows editorial corrections and closes if the story is withdrawn.
+export function updateReader(stories) {
+  if (!dialog?.open) return;
+  const story = stories.find(t => t.id === currentId);
+  if (story) renderStory(story);
+  else dialog.close();
 }

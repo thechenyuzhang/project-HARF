@@ -5,12 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>HARF | Human Agency, Reasoning &amp; Futures</title>
     <meta name="description" content="HARF documents, in people’s own words, how artificial intelligence is reshaping the way we think, learn, work and relate to one another." />
-    <!-- De onde vêm os depoimentos e os eventos (troque pelo endereço da API quando houver) -->
-    <meta name="harf-archive" content="data/archive.json" />
     <meta name="harf-timeline" content="data/timeline.json" />
     <meta name="harf-refresh" content="60" />
-    <!-- Para onde vão as histórias novas e os pedidos de remoção. Vazio: modo de demonstração, nada sai do navegador -->
-    <meta name="harf-submit" content="" />
     <link rel="icon" type="image/svg+xml" href="src/harf-marca%20copy/logos/simbolo/svg/harf-simbolo-ferrugem.svg" />
     <link rel="apple-touch-icon" href="src/harf-marca%20copy/logos/simbolo/png/harf-simbolo-ferrugem-512.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -333,9 +329,9 @@
             <label class="star-search__field"><span class="visually-hidden">Role</span>
               <select name="role"><option value="">Any role</option></select></label>
           </form>
-          <p class="constellation__status" aria-live="polite"></p>
+          <p class="constellation__status" aria-live="polite">Loading published stories…</p>
 
-          <div class="constellation__stage">
+          <div class="constellation__stage" hidden>
             <div class="constellation__sky">
               <svg id="sky" role="group" aria-label="Constellations of testimonies, grouped by theme"></svg>
             </div>
@@ -349,12 +345,12 @@
                   <svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -11 L1.9 -1.9 L11 0 L1.9 1.9 L0 11 L-1.9 1.9 L-11 0 L-1.9 -1.9 Z" /></svg>
                   <span></span>
                 </p>
+                <h4 class="testimony__title"></h4>
                 <blockquote class="testimony__text"></blockquote>
                 <svg class="ink-rule testimony__rule" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true">
                   <path d="M2 4.6 C 140 3.1, 290 5.4, 470 3.9 S 800 2.8, 998 4.2" />
                 </svg>
                 <p class="testimony__meta"><span class="testimony__role"></span><span class="testimony__where"></span></p>
-                <p class="testimony__sample">Sample text written for this prototype, not a real testimony.</p>
                 <div class="testimony__foot">
                   <button type="button" class="ink-button testimony__read"><svg class="ink-box" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-3 4 C 28 1.5, 66 5.5, 102 2" /><path d="M-1 97 C 30 99.5, 72 95, 104 98.5" /><path d="M2 -7 C 0.6 30, 3.2 68, 1.6 106" /><path class="ink-box__heavy" d="M98.4 -10 C 99.6 28, 97.2 70, 98.8 112" /></svg><span>Read the full testimony</span></button>
                   <button type="button" class="link-button testimony__next">Next</button>
@@ -364,12 +360,12 @@
             </aside>
           </div>
 
-          <h4 class="theme-counts__title">Testimonies per theme</h4>
+          <h4 class="theme-counts__title" hidden>Testimonies per theme</h4>
           <div class="theme-counts"></div>
         </div>
       </section>
 
-      <section class="featured" aria-labelledby="featured-title">
+      <section class="featured" hidden aria-labelledby="featured-title">
         <h2 id="featured-title">Featured</h2>
         <div class="featured__track" tabindex="0" role="region" aria-label="Featured testimonies, scroll sideways"></div>
       </section>

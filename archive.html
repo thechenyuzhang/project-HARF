@@ -4,13 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The Living Archive | HARF</title>
-    <meta name="description" content="The Living Archive: anonymised stories, in people’s own words, about how AI is changing the way they think, work and live." />
-    <!-- De onde vêm os depoimentos e os eventos (troque pelo endereço da API quando houver) -->
-    <meta name="harf-archive" content="data/archive.json" />
+    <meta name="description" content="The Living Archive: published stories, in people’s own words, about how AI is changing the way they think, work and live." />
     <meta name="harf-timeline" content="data/timeline.json" />
     <meta name="harf-refresh" content="60" />
-    <!-- Para onde vão as histórias novas e os pedidos de remoção. Vazio: modo de demonstração, nada sai do navegador -->
-    <meta name="harf-submit" content="" />
     <link rel="icon" type="image/svg+xml" href="src/harf-marca%20copy/logos/simbolo/svg/harf-simbolo-ferrugem.svg" />
     <link rel="apple-touch-icon" href="src/harf-marca%20copy/logos/simbolo/png/harf-simbolo-ferrugem-512.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -177,10 +173,10 @@
       <section class="page-intro">
         <h1>The Living <em>Archive</em></h1>
         <p class="page-intro__lead">How people are experiencing the AI transition, in their own words.</p>
-        <p class="page-intro__note">Anonymised excerpts, published with permission after editorial review.</p>
+        <p class="page-intro__note">Excerpts published with permission after editorial review. Contributors choose how they are credited.</p>
       </section>
 
-      <section class="words" aria-labelledby="words-title">
+      <section class="words" hidden aria-labelledby="words-title">
         <div class="words__head">
           <h2 id="words-title">What people are writing about</h2>
           <p class="words__people" aria-live="polite"></p>
@@ -208,7 +204,7 @@
               <select name="order"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
             </label>
           </div>
-          <p class="stories__status" aria-live="polite"></p>
+          <p class="stories__status" aria-live="polite">Loading published stories…</p>
         </div>
 
         <div class="stories__featured"></div>

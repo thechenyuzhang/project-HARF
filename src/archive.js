@@ -1,10 +1,12 @@
 // O arquivo: nuvem de palavras, filtros por tema, busca e todos os depoimentos.
 // Tudo vem da fonte de dados (store.js). Quando chegam depoimentos novos, a nuvem e as contagens
 // mudam na hora; a lista não pula embaixo de quem está lendo: aparece um aviso para mostrá-los.
-import { subscribe, retry, monthYear } from './store.js';
+import { subscribe, retry } from './store.js';
 import { THEMES, themeIcon } from './shapes.js';
-import { MIN_PEOPLE, layoutCircle } from './words.js';
-import { openReader } from './reader.js';
+import { layoutCircle } from './words.js';
+import { openReader, updateReader } from './reader.js';
+
+import { formatStoryDate, storyMeta } from './public-archive.js';
 
 const $ = (s, root = document) => root.querySelector(s);
 const NS = 'http://www.w3.org/2000/svg';
@@ -36,6 +38,7 @@ const params = new URLSearchParams(window.location.search);
 const state = { theme: params.get('theme'), q: params.get('q') || '', order: 'new', shown: PAGE };
 ui.search.value = state.q;
 
+let stats = null;
 let data = null; // o que chegou da fonte
 let listed = []; // depoimentos que a lista já mostra (os recém-chegados esperam o clique no aviso)
 let seen = null; // ids já vistos nesta visita
@@ -48,14 +51,13 @@ const allThemes = () => {
   const extra = [...new Set(data.testimonies.flatMap((t) => t.themes))].filter((t) => !THEMES.includes(t)).sort();
   return [...THEMES, ...extra];
 };
-const people = (n) => (data.wordsFromServer && n >= 20 ? `~${Math.round(n / 5) * 5}` : String(n));
 const wordRe = (w) => new RegExp(`(^|[^a-zà-öø-ÿ])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'i');
 
 function matches(t) {
   if (state.theme && !t.themes.includes(state.theme)) return false;
   const q = state.q.trim();
   if (!q) return true;
-  const hay = [t.text, ...(t.body || []), t.role, t.country, ...t.themes].join(' ');
+  const hay = [t.title, t.text, ...(t.body || []), t.credit, t.role, t.country, ...t.themes, ...t.reflections.flatMap(r => [r.title, r.text, ...(r.body || [])])].join(' ');
   return q.split(/\s+/).every((part) => wordRe(part).test(hay));
 }
 
@@ -132,18 +134,22 @@ async function drawCloud() {
   // quanto mais gente participa, mais palavras cabem: a nuvem cresce com o arquivo
   const small = ui.cloud.parentElement.clientWidth < 640;
   if (small !== lastSmall) { lastSmall = small; lastRadius = 0; }
-  const limit = Math.max(12, Math.min(small ? 24 : 150, Math.round(10 + 7 * Math.sqrt(data.participants))));
-  const words = data.words.slice(0, limit);
-  ui.people.innerHTML = `<span class="words__n">${people(data.participants)}</span> ${data.participants === 1 ? 'person has' : 'people have'} taken part`;
-  ui.note.textContent = data.wordsFromServer
-    ? `Drawn from every story shared, not only the published ones. A word appears once at least ${data.wordsMin || 5} people have used it, and counts are rounded. No story text leaves our database to draw this.`
-    : `Drawn from the ${data.testimonies.length} stories published here. A word appears once at least ${MIN_PEOPLE} people have used it. The cloud grows as more people share.`;
-
-  ui.empty.hidden = words.length >= 4;
-  ui.cloud.hidden = words.length < 4;
-  if (words.length < 4) return;
+  const limit = small ? 24 : 150;
+  const words = stats.words.slice(0, limit);
+  ui.people.replaceChildren();
+  if (stats.participants !== null) {
+    ui.people.append(el('span', 'words__n', `About ${stats.participants}`), ' people have taken part');
+  }
+  ui.note.textContent = words.length
+    ? 'Words used by at least five participants. Counts are rounded and include people whose stories are private.'
+    : '';
+  ui.empty.hidden = words.length > 0;
+  ui.cloud.hidden = !words.length;
+  if (!words.length) return;
+  const snapshot = stats;
 
   await Promise.all([document.fonts.load('italic 600 40px Fraunces'), document.fonts.load('italic 400 40px Fraunces')]).catch(() => {});
+  if (snapshot !== stats) return;
   const max = words[0].count;
   const min = words[words.length - 1].count;
   const styled = words.map((w, i) => ({ ...w, ...styleFor(w, i, max, min, small) }));
@@ -182,7 +188,7 @@ async function drawCloud() {
   for (const [w, t] of cloudBits.nodes) if (!keep.has(w)) { t.remove(); cloudBits.nodes.delete(w); }
 }
 
-const countLabel = (n) => (data.wordsFromServer ? `used by about ${people(n)} people` : `used in ${n} ${n === 1 ? 'story' : 'stories'}`);
+const countLabel = n => `used by about ${n} people`;
 
 function showTip(t) {
   ui.tip.textContent = `“${t.textContent}”, ${countLabel(Number(t.dataset.count))}`;
@@ -201,6 +207,7 @@ ui.cloud.addEventListener('focusout', () => { ui.tip.hidden = true; });
 // clicar numa palavra mostra as histórias que a usam
 function pickWord(word) {
   // a nuvem é do arquivo inteiro, então a palavra procura em todos os temas
+  if (!data) return;
   state.theme = null;
   state.q = word;
   ui.search.value = word;
@@ -254,18 +261,26 @@ function card(t, { big = false } = {}) {
   const themes = el('p', 'story__themes');
   themes.innerHTML = t.themes.map((th) => `<span>${themeIcon(th)}${esc(th)}</span>`).join('');
   const quote = el('blockquote', 'story__quote', t.text);
-  a.append(themes, quote);
+  a.append(themes);
+  if (t.title) a.append(el('h3', 'story__title', t.title));
+  a.append(quote);
   if (t.body) {
     // trecho do texto longo: o destaque mostra mais, porque tem a largura da página
     const first = t.body[0];
     const max = big ? 380 : 220;
-    a.append(el('p', 'story__excerpt', first.length > max ? `${first.slice(0, first.lastIndexOf(' ', max - 10))}…` : first));
+    a.append(el('p', 'story__excerpt', first.length > max ? `${first.slice(0, max).trimEnd()}…` : first));
   }
   const meta = el('p', 'story__meta');
-  meta.append(el('span', 'story__who', [t.role, t.age, t.country].filter(Boolean).join(', ')), el('span', 'story__when', monthYear(t.date)));
+  if (t.credit) a.append(el('p', 'story__credit', t.credit));
+  meta.append(el('span', 'story__who', [t.role, t.age, t.country].filter(Boolean).join(', ')), el('span', 'story__when', formatStoryDate(t)));
   a.append(meta);
+  for (const reflection of t.reflections) {
+    const section = el('section', 'story__reflection');
+    section.append(el('h4', '', reflection.title || 'Later reflection'), el('p', 'story__meta', [reflection.credit, storyMeta(reflection)].filter(Boolean).join(' · ')), el('blockquote', '', reflection.text));
+    a.append(section);
+  }
   const actions = el('div', 'story__actions');
-  if (t.body) {
+  if (t.body || t.reflections.length) {
     const read = el('button', 'link-button', 'Read the full testimony');
     read.type = 'button';
     read.addEventListener('click', () => openReader(t));
@@ -275,19 +290,18 @@ function card(t, { big = false } = {}) {
   star.href = `./#star=${encodeURIComponent(t.id)}`;
   actions.append(star);
   a.append(actions);
-  if (t.sample) a.append(el('p', 'story__sample', 'Sample text, not a real testimony.'));
   return a;
 }
 
 function drawList() {
-  const sorted = [...listed].sort((a, b) => (state.order === 'new' ? 1 : -1) * (b.date || '').localeCompare(a.date || ''));
+  if (!data) return;
+  const sorted = state.order === 'new' ? listed : [...listed].reverse();
   const results = sorted.filter(matches);
   const filtering = Boolean(state.theme || state.q.trim());
 
-  // em destaque: o mais recente marcado como featured (só sem filtros)
-  const feature = !filtering && sorted.find((t) => t.featured);
-  ui.featured.replaceChildren(...(feature ? [el('h2', 'stories__label', 'Featured'), card(feature, { big: true })] : []));
-  const rest = feature ? results.filter((t) => t.id !== feature.id) : results;
+  const featured = results.filter(t => t.featured);
+  ui.featured.replaceChildren(...(featured.length ? [el('h2', 'stories__label', 'Featured'), ...featured.map(t => card(t, { big: true }))] : []));
+  const rest = results.filter(t => !t.featured);
 
   ui.title.textContent = filtering ? 'Stories found' : 'All stories';
   ui.grid.replaceChildren(...rest.slice(0, state.shown).map((t) => card(t)));
@@ -354,12 +368,13 @@ ui.fresh.addEventListener('click', () => {
 let wasSmall = null;
 window.addEventListener('resize', () => {
   const small = ui.cloud.parentElement.clientWidth < 640;
-  if (data && small !== wasSmall) { wasSmall = small; drawCloud(); }
+  if (stats && small !== wasSmall) { wasSmall = small; drawCloud(); }
 });
 
 // --- dados -------------------------------------------------------------------------------------
 subscribe('archive', (next) => {
   data = next;
+  updateReader(data.testimonies);
   const ids = new Set(data.testimonies.map((t) => t.id));
   if (!seen) {
     seen = ids;
@@ -371,7 +386,6 @@ subscribe('archive', (next) => {
     listed = listed.filter((t) => byId.has(t.id)).map((t) => byId.get(t.id));
     if (listed.length === 0) listed = data.testimonies;
   }
-  drawCloud();
   drawThemes();
   drawList();
   showFresh();
@@ -383,3 +397,9 @@ subscribe('archive', (next) => {
   again.addEventListener('click', () => retry('archive'));
   ui.status.append(again);
 });
+
+subscribe('stats', (next) => {
+  stats = next;
+  document.querySelector('.words').hidden = !stats.participants && !stats.words.length;
+  drawCloud();
+}, () => { if (!stats) document.querySelector('.words').hidden = true; });

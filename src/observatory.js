@@ -2,9 +2,11 @@
 // Dá para arrastar estrelas e temas; clicar numa estrela empurra o céu para a esquerda
 // e abre o texto à direita. Tudo vem da fonte de dados (store.js) e se redesenha quando
 // chegam depoimentos novos.
-import { subscribe, retry, monthYear } from './store.js';
+import { subscribe, retry } from './store.js';
 import { THEMES, SHAPES } from './shapes.js';
-import { openReader } from './reader.js';
+import { openReader, updateReader } from './reader.js';
+
+import { formatStoryDate, storyMeta } from './public-archive.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -22,13 +24,11 @@ const counts = $('.theme-counts');
 const form = $('.star-search');
 const track = $('.featured__track');
 
-// mais estrelas que isso num tema não cabem no desenho: mostram-se as mais recentes
-const MAX_STARS_PER_THEME = 24;
 
 if (sky && stage && panel && form) {
   const state = { q: '', country: '', age: '', role: '', theme: null, selected: null };
   const narrow = window.matchMedia('(max-width: 820px)');
-  const themes = THEMES;
+  let themes = [];
   let testimonies = [];
   let byId = new Map();
   let loaded = false;
@@ -55,7 +55,7 @@ if (sky && stage && panel && form) {
   const matches = (t) => {
     const q = state.q.trim().toLowerCase();
     return (
-      (!q || `${t.text} ${t.role} ${t.country} ${t.themes.join(' ')}`.toLowerCase().includes(q)) &&
+      (!q || [t.title, t.text, ...(t.body || []), t.role, t.country, t.credit, ...t.themes].join(' ').toLowerCase().includes(q)) &&
       (!state.country || t.country === state.country) &&
       (!state.age || t.age === state.age) &&
       (!state.role || t.role === state.role)
@@ -128,7 +128,7 @@ if (sky && stage && panel && form) {
   const starNode = (t, theme) => {
     const el = svgEl('g', {
       class: 'sky__star', tabindex: '0', role: 'button', 'data-id': t.id,
-      'aria-label': `${theme} testimony from a ${t.role.toLowerCase()}${t.country ? ` in ${t.country}` : ''}`,
+      'aria-label': `Read ${t.title || `${theme} testimony`}${t.credit ? ` by ${t.credit}` : ''}`,
     });
     el.append(
       svgEl('circle', { class: 'sky__hit', r: L.star * 1.5 }),
@@ -142,7 +142,8 @@ if (sky && stage && panel && form) {
   function drawSky() {
     if (drag) { redrawLater = true; return; }
     L = narrow.matches ? LAYOUTS.narrow : LAYOUTS.wide;
-    sky.setAttribute('viewBox', `0 0 ${L.w} ${L.h}`);
+    const extraRows = Math.max(0, Math.ceil((themes.length - L.at.length) / 2));
+    sky.setAttribute('viewBox', `0 0 ${L.w} ${L.h + extraRows * 265}`);
     sky.replaceChildren();
     starEls.clear();
     nodes = [];
@@ -162,10 +163,11 @@ if (sky && stage && panel && form) {
     sky.append(defs);
 
     themes.forEach((theme, ti) => {
-      const [cx, cy] = L.at[ti];
+      const extraIndex = ti - L.at.length;
+      const [cx, cy] = L.at[ti] || [L.w * (extraIndex % 2 ? 0.72 : 0.28), L.h + 130 + 265 * Math.floor(extraIndex / 2)];
       const all = testimonies.filter((t) => t.theme === theme);
-      const items = all.slice(0, MAX_STARS_PER_THEME); // os mais recentes primeiro
-      const shape = SHAPES[theme];
+      const items = all;
+      const shape = Object.hasOwn(SHAPES, theme) ? SHAPES[theme] : { p: [[0, -1], [1, 0], [0, 1], [-1, 0]], e: [[0, 1], [1, 2], [2, 3], [3, 0]] };
       const g = svgEl('g', { class: 'sky__theme', 'data-theme': theme, filter: 'url(#sky-pencil)', style: `--i: ${ti}` });
       const bendOf = rng(101 + ti * 13);
       const lines = svgEl('g', { class: 'sky__lines' });
@@ -315,8 +317,9 @@ if (sky && stage && panel && form) {
     let shown = 0;
     const perTheme = Object.fromEntries(themes.map((t) => [t, 0]));
     for (const t of testimonies) {
-      const ok = matches(t);
-      if (ok) { shown++; if (t.theme in perTheme) perTheme[t.theme]++; }
+      const ok = matches(t) && (!state.theme || state.theme === t.theme);
+      if (matches(t)) perTheme[t.theme]++;
+      if (ok) shown++;
       const el = starEls.get(t.id);
       if (!el) continue;
       const dim = !ok || (state.theme && state.theme !== t.theme);
@@ -330,14 +333,14 @@ if (sky && stage && panel && form) {
       g.classList.toggle('is-dim', perTheme[th] === 0 || Boolean(state.theme && state.theme !== th));
     });
 
-    const filtered = state.q || state.country || state.age || state.role;
+    const filtered = state.q || state.country || state.age || state.role || state.theme;
     status.replaceChildren();
     if (testimonies.length === 0) {
-      status.textContent = 'No testimonies yet. The first stars appear as soon as people share their stories.';
+      status.textContent = 'No testimonies yet. The first stars appear when reviewed stories are published.';
     } else if (shown === 0) {
       status.append('No testimonies match these filters. ');
       const clear = Object.assign(document.createElement('button'), { type: 'button', className: 'link-button', textContent: 'Clear filters' });
-      clear.addEventListener('click', () => { form.reset(); readForm(); });
+      clear.addEventListener('click', () => { form.reset(); state.theme = null; readForm(); });
       status.append(clear);
     } else {
       status.textContent = filtered
@@ -353,7 +356,10 @@ if (sky && stage && panel && form) {
       b.className = 'theme-count';
       b.setAttribute('aria-pressed', String(state.theme === theme));
       b.style.setProperty('--d', `${Math.round(34 + 30 * Math.sqrt(n / max))}px`);
-      b.innerHTML = `<span class="theme-count__bubble">${n}</span><span class="theme-count__name">${theme}</span>`;
+      b.append(
+        Object.assign(document.createElement('span'), { className: 'theme-count__bubble', textContent: String(n) }),
+        Object.assign(document.createElement('span'), { className: 'theme-count__name', textContent: theme }),
+      );
       b.addEventListener('click', () => { state.theme = state.theme === theme ? null : theme; refresh(); });
       return b;
     }));
@@ -365,12 +371,12 @@ if (sky && stage && panel && form) {
     state.selected = id;
     const pool = testimonies.filter((x) => x.theme === t.theme && matches(x));
     $('.testimony__theme span', panel).textContent = t.theme;
+    $('.testimony__title', panel).textContent = t.title;
     $('.testimony__text', panel).textContent = t.text;
-    $('.testimony__role', panel).textContent = t.role;
-    $('.testimony__where', panel).textContent = [t.age, t.country, monthYear(t.date)].filter(Boolean).join(', ');
-    $('.testimony__sample', panel).hidden = !t.sample;
+    $('.testimony__role', panel).textContent = [t.credit, t.role].filter(Boolean).join(' · ');
+    $('.testimony__where', panel).textContent = [t.age, t.country, formatStoryDate(t)].filter(Boolean).join(', ');
     $('.testimony__next', panel).textContent = `Next in ${t.theme}`;
-    $('.testimony__read', panel).hidden = !t.body;
+    $('.testimony__read', panel).hidden = !t.body && !t.reflections.length;
     $('.testimony__next', panel).hidden = pool.length < 2;
     $('.testimony__pos', panel).textContent = pool.length > 1 ? `${pool.findIndex((x) => x.id === t.id) + 1} of ${pool.length}` : '';
     panel.removeAttribute('inert');
@@ -449,8 +455,9 @@ if (sky && stage && panel && form) {
 
   // Links diretos: /#theme=Trust acende um tema; /#star=t12 abre um depoimento
   const fromHash = () => {
-    const m = window.location.hash.match(/^#(theme|star)=(.+)$/);
-    return m ? { kind: m[1], value: decodeURIComponent(m[2]) } : null;
+    const m = window.location.hash.match(/^#(theme|star|read)=(.+)$/);
+    if (!m) return null;
+    try { return { kind: m[1], value: decodeURIComponent(m[2]) }; } catch { return null; }
   };
   const applyHash = () => {
     const h = fromHash();
@@ -460,6 +467,8 @@ if (sky && stage && panel && form) {
       readForm();
       state.theme = h.value;
       refresh();
+    } else if (h.kind === 'read' && byId.has(h.value)) {
+      openReader(byId.get(h.value));
     } else if (h.kind === 'star' && byId.has(h.value)) {
       form.reset();
       state.theme = null;
@@ -486,9 +495,11 @@ if (sky && stage && panel && form) {
       tape.setAttribute('aria-hidden', 'true');
       const theme = Object.assign(document.createElement('p'), { className: 'featured__theme', textContent: t.theme });
       const quote = Object.assign(document.createElement('blockquote'), { textContent: t.text });
-      const meta = Object.assign(document.createElement('p'), { className: 'featured__meta', textContent: [t.role, t.age, t.country].filter(Boolean).join(', ') });
-      const parts = [tape, theme, quote, meta];
-      if (t.body) {
+      const meta = Object.assign(document.createElement('p'), { className: 'featured__meta', textContent: [t.credit, storyMeta(t)].filter(Boolean).join(' · ') });
+      const parts = [tape, theme];
+      if (t.title) parts.push(Object.assign(document.createElement('h3'), { textContent: t.title }));
+      parts.push(quote, meta);
+      if (t.body || t.reflections.length) {
         const more = Object.assign(document.createElement('button'), { type: 'button', className: 'link-button', textContent: 'Read the full testimony' });
         more.addEventListener('click', () => openReader(t));
         parts.push(more);
@@ -506,6 +517,7 @@ if (sky && stage && panel && form) {
       card.append(box, ...parts);
       return card;
     });
+    track.closest('.featured').hidden = !cards.length;
     track.replaceChildren(...cards);
     track.scrollLeft = left;
   }
@@ -515,6 +527,12 @@ if (sky && stage && panel && form) {
     const first = !loaded;
     loaded = true;
     testimonies = data.testimonies;
+    updateReader(testimonies);
+    const present = new Set(testimonies.map(t => t.theme));
+    themes = [...THEMES.filter(theme => present.has(theme)), ...[...present].filter(theme => !THEMES.includes(theme)).sort()];
+    if (!present.has(state.theme)) state.theme = null;
+    stage.hidden = !testimonies.length;
+    counts.previousElementSibling.hidden = !testimonies.length;
     byId = new Map(testimonies.map((t) => [t.id, t]));
     fill('country', [...new Set(testimonies.map((t) => t.country).filter(Boolean))].sort());
     // faixas de idade como vêm nos dados, em ordem ("18–24" antes de "25–34"; "65+" por último)

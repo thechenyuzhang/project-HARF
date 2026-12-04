@@ -19,7 +19,7 @@ BOX = '<svg class="ink-box" viewBox="0 0 100 100" preserveAspectRatio="none" ari
 
 DESCRIPTION = 'HARF documents, in people’s own words, how artificial intelligence is reshaping the way we think, learn, work and relate to one another.'
 DESCRIPTIONS = {
-    'archive.html': 'The Living Archive: anonymised stories, in people’s own words, about how AI is changing the way they think, work and live.',
+    'archive.html': 'The Living Archive: published stories, in people’s own words, about how AI is changing the way they think, work and live.',
     'timeline.html': 'A short history of the AI boom, from the 2017 Transformer paper to today, and what changed for people along the way.',
     'share.html': 'Tell HARF about a moment when AI changed how you think, work, create or see yourself. No name needed.',
     'privacy.html': 'How HARF treats what you share: what we collect, what may be published, and how to remove a contribution.',
@@ -45,10 +45,10 @@ page('archive.html', 'The Living Archive', 'archive.css', 'archive.js', 'arc-pag
       <section class="page-intro">
         <h1>The Living <em>Archive</em></h1>
         <p class="page-intro__lead">How people are experiencing the AI transition, in their own words.</p>
-        <p class="page-intro__note">Anonymised excerpts, published with permission after editorial review.</p>
+        <p class="page-intro__note">Excerpts published with permission after editorial review. Contributors choose how they are credited.</p>
       </section>
 
-      <section class="words" aria-labelledby="words-title">
+      <section class="words" hidden aria-labelledby="words-title">
         <div class="words__head">
           <h2 id="words-title">What people are writing about</h2>
           <p class="words__people" aria-live="polite"></p>
@@ -76,7 +76,7 @@ page('archive.html', 'The Living Archive', 'archive.css', 'archive.js', 'arc-pag
               <select name="order"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
             </label>
           </div>
-          <p class="stories__status" aria-live="polite"></p>
+          <p class="stories__status" aria-live="polite">Loading published stories…</p>
         </div>
 
         <div class="stories__featured"></div>
@@ -251,9 +251,9 @@ page('share.html', 'Share your story', 'share.css', 'share.js', 'share-page', 's
           <li class="steps__item" data-step="choices"><span class="steps__node" aria-hidden="true"></span>Your choices</li>
         </ol>
 
-        <form class="share-form" novalidate>
+        <form class="share-form" method="post" novalidate>
+          <noscript>Enable JavaScript to submit this form.</noscript>
           {SHEET_BOX}
-          <p class="preview-note" hidden>This is a preview of the new site: you can try the form, but stories are not sent anywhere yet.</p>
 
           <!-- 1. A história -->
           <section class="step" data-step="story" aria-labelledby="step-story">
@@ -362,7 +362,7 @@ page('share.html', 'Share your story', 'share.css', 'share.js', 'share-page', 's
             {error('choices-error')}
             <div class="step__actions">
               <button type="button" class="link-button step__back" data-go="context">Back</button>
-              <button type="submit" class="ink-button ink-button--solid share-form__submit">{BOX}<span>Submit testimony</span></button>
+              <button type="submit" disabled class="ink-button ink-button--solid share-form__submit">{BOX}<span>Submit testimony</span></button>
             </div>
             <p class="step__small">Consent version <span data-consent-version>{CONSENT_VERSION}</span></p>
           </section>
@@ -377,7 +377,6 @@ page('share.html', 'Share your story', 'share.css', 'share.js', 'share-page', 's
               <button type="button" class="link-button code-card__copy">Copy code</button>
               <p class="code-card__note">Use this code whenever you share again, so your stories stay connected without your name. We can't recover it for you.</p>
             </div>
-            <p class="share-demo" hidden>This prototype doesn't send stories anywhere yet, so nothing left your browser.</p>
             <div class="step__actions">
               <button type="button" class="link-button" data-restart>Share another story</button>
               <a class="ink-button ink-button--solid" href="archive.html">{BOX}<span>Explore the Living Archive</span></a>
@@ -429,18 +428,18 @@ page('privacy.html', 'Privacy & consent', 'share.css', 'privacy.js', 'privacy-pa
 
         <h2 id="remove">Withdraw or delete a contribution</h2>
         <p>Send a request below; no account is needed. With your participant code we can find everything you shared. We delete the text, attachments, contact details and any published excerpt. Backups clear within 35 days.</p>
-        <form class="removal" novalidate>
+        <form class="removal" method="post" novalidate>
+          <noscript>Enable JavaScript to submit this form.</noscript>
           {SHEET_BOX}
-          <p class="preview-note" hidden>This is a preview of the new site: requests are not sent anywhere yet.</p>
           {text('removalCode', 'Participant code (if you have it)', 'HARF-7K2M-QX9D-4TPA', maxlength=40)}
           {text('removalEmail', 'Email for our reply (optional)', kind='email', autocomplete='email', maxlength=200)}
           <div class="field">
             <label class="field__label" for="f-removalWhich">Which contribution should we remove?</label>
-            <textarea class="input input--area" id="f-removalWhich" name="removalWhich" rows="4" maxlength="2000" aria-describedby="removal-error"></textarea>
+            <textarea class="input input--area" id="f-removalWhich" name="removalWhich" rows="4" minlength="5" maxlength="2000" required placeholder="Describe the contribution, or write ‘everything linked to my code’." aria-describedby="removal-error"></textarea>
           </div>
           {error('removal-error')}
           <div class="step__actions">
-            <button type="submit" class="ink-button ink-button--solid">{BOX}<span>Request removal</span></button>
+            <button type="submit" disabled class="ink-button ink-button--solid">{BOX}<span>Request removal</span></button>
           </div>
           <p class="removal__done" role="status" hidden></p>
         </form>

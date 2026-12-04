@@ -31,7 +31,7 @@ const FALLBACK = { p: [[0, -1], [1, 0], [0, 1], [-1, 0], [0, 0]], e: [[0, 4], [1
 
 /** Ícone pequeno (24×24) com a constelação do tema, em traço da cor do texto. */
 export function themeIcon(theme) {
-  const s = SHAPES[theme] || FALLBACK;
+  const s = Object.hasOwn(SHAPES, theme) ? SHAPES[theme] : FALLBACK;
   const pt = ([x, y]) => [12 + x * 9, 12 + y * 9];
   const lines = s.e.map(([a, b]) => {
     const [x1, y1] = pt(s.p[a]);

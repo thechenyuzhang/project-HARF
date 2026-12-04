@@ -4,8 +4,13 @@ Site estático em HTML, CSS e JavaScript, sem framework. O Vite só junta os arq
 
 ## Ver enquanto edita
 
-- Live Server (VS Code): abra a pasta e acesse `http://127.0.0.1:5500/`.
-- Ou: `npm install` e depois `npm run dev`.
+Use Node 22. Rode `npm ci` e `npm run dev` na raiz.
+
+O arquivo, o envio de histórias e os pedidos de remoção usam a configuração pública
+do Amplify em `legacy/amplify_outputs.json`. Para apontar uma cópia local ao mesmo
+backend de produção, prepare as dependências com `npm --prefix legacy ci` e use
+`AWS_PROFILE=chenyu npm --prefix legacy run backend:outputs` com acesso à conta do projeto.
+Para testar gravações, use a configuração de um ambiente de testes.
 
 Depois de mudar o `<head>`, o cabeçalho ou o rodapé de `index.html`, rode
 `python3 scripts/build-pages.py`. Ele copia essas partes para as outras páginas (arquivo, timeline,
@@ -23,6 +28,7 @@ O banco de dados e as contas de editores continuam no backend existente.
 
 ```sh
 npm ci
+npm test
 npm run build      # gera a pasta dist/
 npm run preview    # confere dist/ no navegador antes de publicar
 ```
@@ -35,9 +41,7 @@ numa subpasta. Os endereços do site antigo (`/share/`, `/archive/`, `/privacy/`
 
 ## Conteúdo e envio
 
-- Histórias e eventos da Timeline vêm de `data/archive.json` e `data/timeline.json`, que hoje têm
-  dados de exemplo. Cada página checa de novo a cada 60 segundos.
-- O formulário de compartilhar e o pedido de remoção ficam em modo de prévia (nada é enviado) até
-  existir uma API na meta `harf-submit` de `index.html`.
-- O formato dos dados e do envio está em [`data/README.md`](data/README.md).
+- A página inicial e o arquivo leem os trechos publicados pelos editores no mesmo banco do site anterior. Registros marcados como fictícios ficam fora da exibição. Histórias reais já publicadas mantêm seus identificadores e créditos.
+- Novas contribuições chegam à fila privada de revisão. Pedidos de retirada chegam ao painel dos editores. A pessoa recebe confirmação após a resposta do servidor.
+- Os eventos da Timeline vêm de `data/timeline.json`. Veja os detalhes em [`data/README.md`](data/README.md).
 - O contato e as redes do rodapé ainda não têm endereço: ver o comentário no rodapé de `index.html`.
