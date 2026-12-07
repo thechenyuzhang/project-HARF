@@ -1,0 +1,15 @@
+:root {
+  /* principais */
+  --harf-ferrugem: #C24A22;
+  --harf-papel: #FAF8F6;
+  --harf-azul-marinho: #1B2136;
+  /* apoio */
+  --harf-ferrugem-clara: #E0683C;
+  --harf-amarelo: #F7D548;
+  --harf-cafe: #3B2A22;
+  --harf-argila: #7A675D;
+  --harf-areia: #E6DED8;
+  /* fontes */
+  --harf-fonte-titulo: 'Fraunces', Georgia, serif;        /* sempre italico, peso 600 */
+  --harf-fonte-texto: 'Hanken Grotesk', system-ui, sans-serif;
+}

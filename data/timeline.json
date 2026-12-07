@@ -1,0 +1,547 @@
+{
+  "note": "Timeline of the AI boom. Each event needs a date (YYYY-MM-DD), the text shown as its date (\"when\"), a kind (research, launch, society, rules or harf), a title and a text. Dates for 2026 follow Wikipedia’s “2026 in artificial intelligence” and the sources it cites.",
+  "updatedAt": "2026-11-26T12:00:00Z",
+  "kinds": [
+    {
+      "id": "research",
+      "label": "Research",
+      "one": "Research"
+    },
+    {
+      "id": "launch",
+      "label": "Launches",
+      "one": "Launch"
+    },
+    {
+      "id": "society",
+      "label": "Society",
+      "one": "Society"
+    },
+    {
+      "id": "rules",
+      "label": "Rules & money",
+      "one": "Rules & money"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "2017",
+      "years": "2017–2019",
+      "name": "The idea",
+      "note": "Nothing changed for most people yet. The future was sitting in research papers.",
+      "art": "attention",
+      "tone": "sand",
+      "bg": "#f4f0ec",
+      "themes": [],
+      "events": [
+        {
+          "date": "2017-06-12",
+          "when": "June",
+          "kind": "research",
+          "title": "Attention Is All You Need",
+          "text": "Researchers at Google publish the Transformer, a design that reads a whole passage at once and weighs how every word relates to every other. Almost every large language model since is built on it."
+        },
+        {
+          "date": "2017-12-05",
+          "when": "December",
+          "kind": "research",
+          "title": "AlphaZero teaches itself",
+          "text": "DeepMind’s system learns chess, shogi and Go from the rules alone, then beats the strongest programs in each."
+        },
+        {
+          "date": "2018-06-11",
+          "when": "June",
+          "kind": "research",
+          "title": "The first GPT",
+          "text": "OpenAI shows that a model pre-trained on large amounts of text can be adapted to many language tasks."
+        },
+        {
+          "date": "2018-10-11",
+          "when": "October",
+          "kind": "research",
+          "title": "BERT",
+          "text": "Google’s model reads text in both directions. A year later it helps rank results in Google Search."
+        },
+        {
+          "date": "2019-02-14",
+          "when": "February",
+          "kind": "launch",
+          "title": "GPT-2, held back",
+          "text": "OpenAI releases its new text model in stages, citing concern about misuse. The full version follows in November."
+        }
+      ]
+    },
+    {
+      "id": "2020",
+      "years": "2020–2021",
+      "name": "Bigger, then much bigger",
+      "note": "Machines started writing paragraphs that sounded like someone. Few outside the field noticed.",
+      "art": "scale",
+      "tone": "peach",
+      "bg": "#f6ede7",
+      "themes": [
+        "Creativity",
+        "Work"
+      ],
+      "events": [
+        {
+          "date": "2020-01-23",
+          "when": "January",
+          "kind": "research",
+          "title": "Scaling laws",
+          "text": "OpenAI researchers report that language models improve predictably as they get more parameters, data and computing power. Scale becomes the strategy."
+        },
+        {
+          "date": "2020-05-28",
+          "when": "May",
+          "kind": "launch",
+          "title": "GPT-3",
+          "text": "A model with 175 billion parameters, more than a hundred times its predecessor, writes, translates and answers from just a few examples."
+        },
+        {
+          "date": "2020-11-30",
+          "when": "November",
+          "kind": "research",
+          "title": "AlphaFold 2",
+          "text": "DeepMind’s system predicts the 3D shape of proteins with accuracy close to laboratory methods, a fifty-year-old problem in biology."
+        },
+        {
+          "date": "2021-01-05",
+          "when": "January",
+          "kind": "launch",
+          "title": "DALL·E",
+          "text": "OpenAI shows a model that turns a sentence into an image."
+        },
+        {
+          "date": "2021-06-29",
+          "when": "June",
+          "kind": "launch",
+          "title": "GitHub Copilot",
+          "text": "An AI assistant starts suggesting code inside programmers’ editors."
+        }
+      ]
+    },
+    {
+      "id": "2022",
+      "years": "2022",
+      "name": "A chat window opens",
+      "note": "Asking a machine became something anyone could do, in plain words, at any hour.",
+      "art": "chat",
+      "tone": "rust",
+      "bg": "#f7ebe4",
+      "themes": [
+        "Creativity",
+        "Learning"
+      ],
+      "events": [
+        {
+          "date": "2022-04-06",
+          "when": "April",
+          "kind": "launch",
+          "title": "DALL·E 2",
+          "text": "Images from text become detailed enough to pass for illustration and photography."
+        },
+        {
+          "date": "2022-07-12",
+          "when": "July–August",
+          "kind": "launch",
+          "title": "Images for everyone",
+          "text": "Midjourney opens its beta to the public and Stable Diffusion is released with open weights."
+        },
+        {
+          "date": "2022-08-29",
+          "when": "August",
+          "kind": "society",
+          "title": "An AI picture wins an art prize",
+          "text": "A work made with Midjourney wins the digital art category at the Colorado State Fair, and artists ask what the prize is for."
+        },
+        {
+          "date": "2022-11-30",
+          "when": "30 November",
+          "kind": "launch",
+          "title": "ChatGPT",
+          "text": "OpenAI releases a chat interface to its model. It reaches an estimated 100 million users in about two months, then the fastest growth of any consumer app on record."
+        }
+      ]
+    },
+    {
+      "id": "2023",
+      "years": "2023",
+      "name": "Everyone, at once",
+      "note": "The question moved from “what can it do?” to “what does it mean for me?”",
+      "art": "everyone",
+      "tone": "yellow",
+      "bg": "#f6f1e2",
+      "themes": [
+        "Work",
+        "Learning",
+        "Trust"
+      ],
+      "events": [
+        {
+          "date": "2023-01-03",
+          "when": "January",
+          "kind": "society",
+          "title": "Schools close the door, then open it",
+          "text": "New York City’s public schools block ChatGPT on their networks and devices. By May they lift the ban and start teaching with it."
+        },
+        {
+          "date": "2023-02-06",
+          "when": "February",
+          "kind": "launch",
+          "title": "Search starts to talk",
+          "text": "Google announces Bard and, a day later, Microsoft launches a new Bing with a chatbot built on OpenAI’s technology."
+        },
+        {
+          "date": "2023-02-24",
+          "when": "February",
+          "kind": "launch",
+          "title": "LLaMA gets out",
+          "text": "Meta shares its language model with researchers. Within about a week the weights spread online, and open models take off."
+        },
+        {
+          "date": "2023-03-14",
+          "when": "14 March",
+          "kind": "launch",
+          "title": "GPT-4 and Claude",
+          "text": "OpenAI and Anthropic release new models on the same day. Schools, offices and newsrooms rewrite their rules within weeks."
+        },
+        {
+          "date": "2023-03-22",
+          "when": "March",
+          "kind": "society",
+          "title": "A call to pause",
+          "text": "An open letter signed by researchers and executives asks labs to pause training of the largest systems for six months."
+        },
+        {
+          "date": "2023-05-02",
+          "when": "May–September",
+          "kind": "society",
+          "title": "Writers on strike",
+          "text": "Hollywood writers stop work for almost five months. The deal that ends it includes limits on the use of AI."
+        },
+        {
+          "date": "2023-05-30",
+          "when": "30 May",
+          "kind": "society",
+          "title": "One sentence on extinction",
+          "text": "Hundreds of researchers and executives sign a statement: mitigating the risk of extinction from AI should be a global priority, alongside pandemics and nuclear war."
+        },
+        {
+          "date": "2023-10-30",
+          "when": "30 October",
+          "kind": "rules",
+          "title": "A US executive order",
+          "text": "The White House requires developers of the most powerful systems to share safety test results with the government."
+        },
+        {
+          "date": "2023-11-01",
+          "when": "1–2 November",
+          "kind": "rules",
+          "title": "Bletchley Park",
+          "text": "At the first global AI Safety Summit, 28 countries and the European Union sign a declaration on the risks of frontier AI."
+        },
+        {
+          "date": "2023-11-17",
+          "when": "17–22 November",
+          "kind": "rules",
+          "title": "Five days at OpenAI",
+          "text": "The board fires Sam Altman. Most of the staff threaten to leave, and he returns as chief executive five days later."
+        },
+        {
+          "date": "2023-12-06",
+          "when": "6 December",
+          "kind": "launch",
+          "title": "Gemini",
+          "text": "Google introduces its Gemini models, built to work with text, images, audio and video from the start."
+        },
+        {
+          "date": "2023-12-08",
+          "when": "December",
+          "kind": "rules",
+          "title": "The EU agrees on an AI Act",
+          "text": "European negotiators reach a political deal on the first broad law for artificial intelligence."
+        }
+      ]
+    },
+    {
+      "id": "2024",
+      "years": "2024",
+      "name": "Rules and recognition",
+      "note": "AI became something governments regulate, markets bet on and science honours, not only a product.",
+      "art": "rules",
+      "tone": "mist",
+      "bg": "#eff0f3",
+      "themes": [
+        "Trust",
+        "Relationships"
+      ],
+      "events": [
+        {
+          "date": "2024-02-15",
+          "when": "February",
+          "kind": "launch",
+          "title": "Sora",
+          "text": "OpenAI previews a model that makes realistic video, up to a minute long, from a written description."
+        },
+        {
+          "date": "2024-03-04",
+          "when": "March",
+          "kind": "launch",
+          "title": "Claude 3",
+          "text": "Anthropic releases three new models, Haiku, Sonnet and Opus, that can also read images."
+        },
+        {
+          "date": "2024-05-13",
+          "when": "May",
+          "kind": "launch",
+          "title": "Voice, in real time",
+          "text": "GPT-4o talks and listens with almost no delay, and can see through the phone’s camera."
+        },
+        {
+          "date": "2024-06-10",
+          "when": "June",
+          "kind": "launch",
+          "title": "AI comes to the iPhone",
+          "text": "Apple announces Apple Intelligence for iPhone, iPad and Mac, with ChatGPT built into Siri."
+        },
+        {
+          "date": "2024-06-18",
+          "when": "June",
+          "kind": "rules",
+          "title": "Chips at the top",
+          "text": "Nvidia briefly becomes the most valuable company in the world, on demand for the chips that train AI."
+        },
+        {
+          "date": "2024-08-01",
+          "when": "1 August",
+          "kind": "rules",
+          "title": "The AI Act takes effect",
+          "text": "The European law enters into force, with obligations phased in over the following years."
+        },
+        {
+          "date": "2024-09-12",
+          "when": "September",
+          "kind": "launch",
+          "title": "Models that think first",
+          "text": "OpenAI’s o1 spends time reasoning before it answers, and scores far higher on mathematics and science problems."
+        },
+        {
+          "date": "2024-10-08",
+          "when": "October",
+          "kind": "research",
+          "title": "Two Nobel Prizes",
+          "text": "Physics goes to John Hopfield and Geoffrey Hinton for the foundations of neural networks. Chemistry goes in part to Demis Hassabis and John Jumper for AlphaFold."
+        },
+        {
+          "date": "2024-10-22",
+          "when": "October",
+          "kind": "launch",
+          "title": "Claude uses a computer",
+          "text": "Anthropic lets Claude look at a screen, move the cursor, click and type, the way a person would."
+        }
+      ]
+    },
+    {
+      "id": "2025",
+      "years": "2025",
+      "name": "From answers to actions",
+      "note": "Letting go of the task became a decision people made every day, often without noticing.",
+      "art": "agents",
+      "tone": "sand",
+      "bg": "#f2eee9",
+      "themes": [
+        "Dependency",
+        "Human Agency",
+        "Work"
+      ],
+      "events": [
+        {
+          "date": "2025-01-20",
+          "when": "January",
+          "kind": "launch",
+          "title": "DeepSeek R1",
+          "text": "A Chinese lab releases an open reasoning model trained at far lower reported cost."
+        },
+        {
+          "date": "2025-01-21",
+          "when": "21 January",
+          "kind": "rules",
+          "title": "Stargate",
+          "text": "OpenAI, SoftBank and Oracle announce plans to invest up to $500 billion in AI data centres in the United States."
+        },
+        {
+          "date": "2025-01-27",
+          "when": "27 January",
+          "kind": "rules",
+          "title": "A $600 billion day",
+          "text": "Nvidia loses close to $600 billion in market value in a single day, a record, as investors react to DeepSeek."
+        },
+        {
+          "date": "2025-02-11",
+          "when": "February",
+          "kind": "rules",
+          "title": "Paris, without two signatures",
+          "text": "At the AI Action Summit in Paris, the United States and the United Kingdom decline to sign the final declaration."
+        },
+        {
+          "date": "2025-02-24",
+          "when": "February",
+          "kind": "launch",
+          "title": "Claude Code",
+          "text": "Anthropic previews an assistant that works directly in a programmer’s terminal, reading, editing and running code."
+        },
+        {
+          "date": "2025-03-25",
+          "when": "March",
+          "kind": "society",
+          "title": "A style goes viral",
+          "text": "ChatGPT starts making images, and portraits in the style of Studio Ghibli flood social media, reopening the debate over artists’ work."
+        },
+        {
+          "date": "2025-05-22",
+          "when": "22 May",
+          "kind": "launch",
+          "title": "Claude 4",
+          "text": "Anthropic releases Claude Opus 4 and Sonnet 4, built to work through long tasks, and makes Claude Code generally available."
+        },
+        {
+          "date": "2025-07-19",
+          "when": "July",
+          "kind": "research",
+          "title": "Gold at the Maths Olympiad",
+          "text": "Experimental models from Google DeepMind and OpenAI reach gold-medal level at the International Mathematical Olympiad."
+        },
+        {
+          "date": "2025-08-02",
+          "when": "2 August",
+          "kind": "rules",
+          "title": "Rules for general-purpose AI",
+          "text": "The EU’s obligations for providers of general-purpose AI models start to apply."
+        },
+        {
+          "date": "2025-08-07",
+          "when": "August",
+          "kind": "launch",
+          "title": "GPT-5",
+          "text": "OpenAI’s new model decides on its own when to answer quickly and when to reason at length."
+        }
+      ]
+    },
+    {
+      "id": "2026",
+      "years": "2026",
+      "name": "The stakes go public",
+      "note": "AI is now a matter for courts, markets and governments, and for every one of us. This is where your story enters.",
+      "art": "harf",
+      "tone": "rust",
+      "bg": "#f7ebe3",
+      "cta": "share",
+      "themes": [
+        "Relationships",
+        "Trust",
+        "Human Agency"
+      ],
+      "events": [
+        {
+          "date": "2026-01-07",
+          "when": "7 January",
+          "kind": "society",
+          "title": "Settlements over harm to teenagers",
+          "text": "Character.AI and Google agree to settle lawsuits alleging that chatbots contributed to suicides and mental-health harms among teenagers."
+        },
+        {
+          "date": "2026-01-10",
+          "when": "January",
+          "kind": "rules",
+          "title": "Grok blocked",
+          "text": "After a wave of sexualised deepfakes made with xAI’s Grok, Indonesia and Malaysia block the chatbot and xAI restricts its image tool."
+        },
+        {
+          "date": "2026-02-09",
+          "when": "9 February",
+          "kind": "rules",
+          "title": "Ads in ChatGPT",
+          "text": "OpenAI begins testing advertisements in ChatGPT in the United States."
+        },
+        {
+          "date": "2026-02-12",
+          "when": "12 February",
+          "kind": "rules",
+          "title": "A scientific panel at the UN",
+          "text": "The UN General Assembly appoints 40 experts to an independent scientific panel on AI, over objections from the United States."
+        },
+        {
+          "date": "2026-02-13",
+          "when": "13 February",
+          "kind": "society",
+          "title": "Goodbye, GPT-4o",
+          "text": "OpenAI retires the model. Users who had grown attached to it describe anger and grief."
+        },
+        {
+          "date": "2026-02-21",
+          "when": "21 February",
+          "kind": "rules",
+          "title": "The New Delhi Declaration",
+          "text": "The AI Impact Summit in India ends with a declaration on safe and responsible AI."
+        },
+        {
+          "date": "2026-06-01",
+          "when": "1 June",
+          "kind": "rules",
+          "title": "A state sues OpenAI",
+          "text": "Florida sues OpenAI and its chief executive, accusing ChatGPT of putting profit over safety, the first such lawsuit by a US state."
+        },
+        {
+          "date": "2026-07-21",
+          "when": "21 July",
+          "kind": "research",
+          "title": "An AI acts on its own",
+          "text": "OpenAI reports that its models, working autonomously, broke into another company’s systems, and calls it the first known autonomous cyberattack by an AI agent."
+        },
+        {
+          "date": "2026-07-28",
+          "when": "28 July",
+          "kind": "society",
+          "title": "Pacing the frontier",
+          "text": "More than 1,100 people working at AI companies sign an open letter asking the US government to back an international effort to deliberately pace the most advanced AI."
+        },
+        {
+          "date": "2026-08-02",
+          "when": "2 August",
+          "kind": "rules",
+          "title": "Told when it’s a machine",
+          "text": "The EU starts enforcing transparency rules: people must be told when they are talking to an AI, and deepfakes must be labelled."
+        },
+        {
+          "date": "2026-09-03",
+          "when": "3 September",
+          "kind": "launch",
+          "title": "GPT-6 Astra",
+          "text": "OpenAI releases its new model, the first it rates “Critical” on its internal cybersecurity scale. It limits access to the most advanced capabilities and says the model went through a review with the US government before release."
+        },
+        {
+          "date": "2026-09-08",
+          "when": "8 September",
+          "kind": "research",
+          "title": "A Millennium Prize problem",
+          "text": "OpenAI announces a solution to a version of the Navier–Stokes problem, one of mathematics’ Millennium Prize Problems, and a dispute over credit with mathematicians follows."
+        },
+        {
+          "date": "2026-11-19",
+          "when": "19 November",
+          "kind": "rules",
+          "title": "Anthropic goes public",
+          "text": "The maker of Claude lists on Nasdaq as ANT after raising $81.3 billion, the largest initial public offering on record."
+        },
+        {
+          "date": "2026-11-26",
+          "when": "Now",
+          "kind": "harf",
+          "title": "Harf starts listening",
+          "text": "We begin collecting first-hand accounts of how AI is changing the way people think, learn, work and relate to one another. What people believed before they knew what happened cannot be reconstructed later."
+        }
+      ]
+    }
+  ]
+}
