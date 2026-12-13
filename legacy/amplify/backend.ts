@@ -23,6 +23,8 @@ cfnResources.amplifyDynamoDbTables.AnalyticsEvent.timeToLiveAttribute = { attrib
 
 const submitFn = backend.submitTestimony.resources.lambda;
 tables.Testimony.grantReadWriteData(submitFn);
+tables.Excerpt.grant(submitFn, "dynamodb:PutItem");
+backend.submitTestimony.addEnvironment("EXCERPT_TABLE", tables.Excerpt.tableName);
 tables.Contact.grantWriteData(submitFn);
 tables.WeeklyQuestion.grantReadData(submitFn);
 // Table grants don't cover secondary indexes; needed to count a participant's earlier entries.

@@ -336,7 +336,7 @@ if (sky && stage && panel && form) {
     const filtered = state.q || state.country || state.age || state.role || state.theme;
     status.replaceChildren();
     if (testimonies.length === 0) {
-      status.textContent = 'No testimonies yet. The first stars appear when reviewed stories are published.';
+      status.textContent = 'No testimonies yet. The first stars appear when stories are published.';
     } else if (shown === 0) {
       status.append('No testimonies match these filters. ');
       const clear = Object.assign(document.createElement('button'), { type: 'button', className: 'link-button', textContent: 'Clear filters' });

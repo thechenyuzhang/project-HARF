@@ -6,7 +6,7 @@ A página inicial e o arquivo consultam o modelo público `Excerpt` pelo AWS Amp
 
 A publicação do site usa a configuração de cliente da própria branch do Amplify. Os textos privados, contatos e consentimentos continuam no banco existente. Atualizar o site não exige exportar nem importar novamente os registros do arquivo.
 
-O formulário envia a contribuição à operação `submitTestimony`. O servidor devolve o código de participante depois de gravar o depoimento para revisão. O pedido de retirada usa `requestWithdrawal`, que registra a solicitação para os editores.
+O formulário envia a contribuição à operação `submitTestimony`. O servidor devolve o código de participante depois de gravar o depoimento. Na versão 2026-12-13.v5, se a pessoa escolher a publicação imediata, a mesma transação grava o texto público em Excerpt. Sem essa escolha, o relato permanece privado. As versões anteriores mantêm as condições originais. O pedido de retirada usa `requestWithdrawal`, que registra a solicitação para os editores.
 
 ## timeline.json
 

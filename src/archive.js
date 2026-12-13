@@ -264,7 +264,7 @@ function card(t, { big = false } = {}) {
   a.append(themes);
   if (t.title) a.append(el('h3', 'story__title', t.title));
   a.append(quote);
-  if (t.body) {
+  if (t.body && t.title) {
     // trecho do texto longo: o destaque mostra mais, porque tem a largura da página
     const first = t.body[0];
     const max = big ? 380 : 220;

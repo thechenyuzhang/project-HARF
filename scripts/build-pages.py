@@ -45,7 +45,7 @@ page('archive.html', 'The Living Archive', 'archive.css', 'archive.js', 'arc-pag
       <section class="page-intro">
         <h1>The Living <em>Archive</em></h1>
         <p class="page-intro__lead">How people are experiencing the AI transition, in their own words.</p>
-        <p class="page-intro__note">Excerpts published with permission after editorial review. Contributors choose how they are credited.</p>
+        <p class="page-intro__note">Stories appear here with permission. Contributors can publish directly without editorial review.</p>
       </section>
 
       <section class="words" hidden aria-labelledby="words-title">
@@ -172,12 +172,11 @@ USES = ['Writing', 'Studying', 'Research and reading', 'Coding', 'Brainstorming'
 FEELINGS = ['Excited', 'Empowered', 'Curious', 'Anxious', 'Overwhelmed', 'Dependent', 'Conflicted', 'Skeptical', 'Other']
 CONSENT = {
     'research': 'I am 18 or older, and I agree that HARF may store my contribution and analyze it for the research purposes described in the privacy notice. This is required to submit.',
-    'review': 'I understand that every story is reviewed before publication, and that submitting does not guarantee it will be published. This is required to submit.',
-    'publish': 'HARF may publish an anonymized excerpt of my contribution in the Living Archive after editorial review. Nothing is published automatically.',
+    'publish': 'Publish my full story text immediately in the Living Archive without editorial review. I have removed names, contact details and anything I want to keep private. Leave this unchecked to keep the story private.',
     'contact': 'HARF may contact me about a future interview. My contact details are stored separately from my testimony and never published.',
     'revisit': 'HARF may email me in about six months to invite me to revisit my answers. My email is stored separately from my contribution, never published, and used for nothing else.',
 }
-CONSENT_VERSION = '2026-11-18.v4'
+CONSENT_VERSION = '2026-12-13.v5'
 FILE_TYPES = 'image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,audio/mpeg,audio/mp4,audio/x-m4a,audio/wav,audio/webm,audio/ogg,video/mp4,video/quicktime,video/webm'
 COUNTRIES = '''Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|Argentina|Armenia|Australia|Austria|Azerbaijan|Bahamas|Bahrain|Bangladesh|Barbados|Belarus|Belgium|Belize|Benin|Bhutan|Bolivia|Bosnia and Herzegovina|Botswana|Brazil|Brunei|Bulgaria|Burkina Faso|Burundi|Cabo Verde|Cambodia|Cameroon|Canada|Central African Republic|Chad|Chile|China|Colombia|Comoros|Congo|Costa Rica|Côte d’Ivoire|Croatia|Cuba|Cyprus|Czechia|Democratic Republic of the Congo|Denmark|Djibouti|Dominica|Dominican Republic|Ecuador|Egypt|El Salvador|Equatorial Guinea|Eritrea|Estonia|Eswatini|Ethiopia|Fiji|Finland|France|Gabon|Gambia|Georgia|Germany|Ghana|Greece|Grenada|Guatemala|Guinea|Guinea-Bissau|Guyana|Haiti|Honduras|Hong Kong|Hungary|Iceland|India|Indonesia|Iran|Iraq|Ireland|Israel|Italy|Jamaica|Japan|Jordan|Kazakhstan|Kenya|Kiribati|Kosovo|Kuwait|Kyrgyzstan|Laos|Latvia|Lebanon|Lesotho|Liberia|Libya|Liechtenstein|Lithuania|Luxembourg|Madagascar|Malawi|Malaysia|Maldives|Mali|Malta|Marshall Islands|Mauritania|Mauritius|Mexico|Micronesia|Moldova|Monaco|Mongolia|Montenegro|Morocco|Mozambique|Myanmar|Namibia|Nauru|Nepal|Netherlands|New Zealand|Nicaragua|Niger|Nigeria|North Korea|North Macedonia|Norway|Oman|Pakistan|Palau|Palestine|Panama|Papua New Guinea|Paraguay|Peru|Philippines|Poland|Portugal|Puerto Rico|Qatar|Romania|Russia|Rwanda|Saint Kitts and Nevis|Saint Lucia|Saint Vincent and the Grenadines|Samoa|San Marino|São Tomé and Príncipe|Saudi Arabia|Senegal|Serbia|Seychelles|Sierra Leone|Singapore|Slovakia|Slovenia|Solomon Islands|Somalia|South Africa|South Korea|South Sudan|Spain|Sri Lanka|Sudan|Suriname|Sweden|Switzerland|Syria|Taiwan|Tajikistan|Tanzania|Thailand|Timor-Leste|Togo|Tonga|Trinidad and Tobago|Tunisia|Türkiye|Turkmenistan|Tuvalu|Uganda|Ukraine|United Arab Emirates|United Kingdom|United States|Uruguay|Uzbekistan|Vanuatu|Vatican City|Venezuela|Vietnam|Yemen|Zambia|Zimbabwe'''.split('|')
 
@@ -343,11 +342,10 @@ page('share.html', 'Share your story', 'share.css', 'share.js', 'share-page', 's
           <!-- 3. Escolhas: o que o Harf pode fazer com a história -->
           <section class="step" data-step="choices" aria-labelledby="step-choices" hidden>
             <h2 class="step__title" id="step-choices" tabindex="-1">How may we use it?</h2>
-            <p class="step__lead">The first two are required. Read the <a href="privacy.html">privacy notice</a>.</p>
+            <p class="step__lead">Only the first box is required. Read the <a href="privacy.html">privacy notice</a>.</p>
             <div class="consents">
           {consent('consentResearch', 'Store and analyze my contribution', CONSENT['research'], True)}
-          {consent('consentReview', 'Reviewed before publication', CONSENT['review'], True)}
-          {consent('consentPublish', 'Publish an anonymized excerpt', CONSENT['publish'], False)}
+          {consent('consentPublish', 'Publish my full story now', CONSENT['publish'], False)}
           {consent('consentContact', 'Contact me for an interview', CONSENT['contact'], False)}
             </div>
             <div class="contact-fields" data-when="consentContact" hidden>
@@ -370,7 +368,7 @@ page('share.html', 'Share your story', 'share.css', 'share.js', 'share-page', 's
           <!-- depois do envio -->
           <section class="step step--done" data-step="done" aria-labelledby="step-done" hidden>
             <h2 class="step__title" id="step-done" tabindex="-1">Thank you for sharing your story</h2>
-            <p class="step__lead">An editor reads every story before anything is published, and nothing is published automatically.</p>
+            <p class="step__lead">Keep your participant code for your records.</p>
             <div class="code-card">
               <p class="code-card__label">Your participant code</p>
               <p class="code-card__code"></p>
@@ -387,7 +385,7 @@ page('share.html', 'Share your story', 'share.css', 'share.js', 'share-page', 's
     </main>''')
 
 
-# --- Privacidade: o texto do site antigo (harf.media/privacy), sem mudanças --------------------------
+# --- Privacidade --------------------------
 consent_list = ''.join(f'''
           <li><p class="privacy__choice">{esc(title)}<span class="consent__tag">{tag}</span></p><p>{esc(CONSENT[key])}</p></li>''' for title, tag, key in [
     ('Participation', 'Required', 'research'), ('Publication', 'Optional', 'publish'),
@@ -410,9 +408,9 @@ page('privacy.html', 'Privacy & consent', 'share.css', 'privacy.js', 'privacy-pa
         <h2>How it’s stored and used</h2>
         <p>On Amazon Web Services in the United States (Ohio), encrypted in transit and at rest. Only HARF editors can see private records. Your original words are kept exactly as written and used for research and editorial work.</p>
         <h2>What may be published</h2>
-        <p>Nothing is published automatically. Only if you allow it, an editor may publish a short excerpt. If you choose to remain anonymous, anything that could identify you is removed and a broad label such as “Student” may be used. Identifiable information is published only with your explicit permission.</p>
+        <p>Your story stays private unless you select “Publish my full story now”. If you do, the full text appears immediately without editorial review or redaction. Anyone can read or copy it. Remove identifying details before submitting. Attachments, contact fields and background answers stay private. Earlier submissions keep their original publication terms.</p>
         <h2>Your choice of attribution</h2>
-        <p>Anonymity is optional. You can choose to remain anonymous or to be identified when your testimony is published. We credit you by name only with your explicit consent. Agreeing to publication does not by itself give permission to identify you.</p>
+        <p>The form publishes your story without a byline. Your words may still identify you. We add a name only with separate, explicit permission.</p>
         <h2>Future contact</h2>
         <p>Two separate, optional choices: an interview, or an invitation to revisit your answers in six months. Emails are stored apart from your story, never published, and used only for what you agreed to.</p>
         <h2>Your participant code</h2>
@@ -422,7 +420,7 @@ page('privacy.html', 'Privacy & consent', 'share.css', 'privacy.js', 'privacy-pa
         <h2>Usage statistics</h2>
         <p>To see whether people find and finish the site, we count visits and steps anonymously, using a random ID kept in your browser. No IP addresses, no advertising or third-party trackers, and nothing is sent if your browser asks not to be tracked. Records expire after 13 months.</p>
         <h2>Your separate choices</h2>
-        <p>In the story form, each choice is asked on its own and recorded with your contribution (consent version {CONSENT_VERSION}). You can choose to remain anonymous or be identified when an excerpt of your contribution is published. You are identified only with your explicit consent, as in the structured survey. Permission to publish does not by itself give permission to identify you.</p>
+        <p>In the story form, each choice is asked on its own and recorded with your contribution (consent version {CONSENT_VERSION}).</p>
         <ol class="privacy__choices">{consent_list}
         </ol>
 

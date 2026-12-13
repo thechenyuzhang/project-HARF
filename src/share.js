@@ -141,9 +141,9 @@ if (form) {
   function checkChoices() {
     let msg = '';
     let field = null;
-    if (!el.consentResearch.checked || !el.consentReview.checked) {
-      msg = 'Tick the first two boxes to submit. Both are required.';
-      field = !el.consentResearch.checked ? el.consentResearch : el.consentReview;
+    if (!el.consentResearch.checked) {
+      msg = 'Please agree to storage and analysis to submit.';
+      field = el.consentResearch;
     } else if (el.consentContact.checked && !EMAIL.test(el.email.value.trim())) {
       msg = 'Add an email so we can contact you, or untick the interview box.';
       field = el.email;
@@ -199,6 +199,9 @@ if (form) {
     try {
       const client = await getHarfClient();
       const result = await submitTestimony(client, fields, files, VERSION);
+      $('.step--done .step__lead').textContent = fields.has('consentPublish')
+        ? 'Your story is now public in the Living Archive.'
+        : 'Your story was saved privately.';
       $('.code-card__code').textContent = result.participantCode;
       $('.code-card__copy').textContent = 'Copy code';
       clearDraft();
@@ -259,6 +262,7 @@ if (form) {
     if (!draft?.values) return;
     for (const f of form.elements) {
       if (!f.name || f.type === 'file' || !(f.name in draft.values)) continue;
+      if (f.name === 'consentPublish') continue;
       if (f.name.startsWith('consent') && draft.consentVersion !== VERSION) continue;
       const v = draft.values[f.name];
       if (f.type === 'checkbox' || f.type === 'radio') f.checked = Array.isArray(v) && v.includes(f.value);
@@ -268,7 +272,11 @@ if (form) {
     if (ORDER.includes(draft.step) && draft.step !== 'story' && draft.values.testimony?.trim().length >= MIN) go(draft.step, { focus: false });
   }
 
-  form.addEventListener('input', () => { count(); syncWhen(); save(); });
+  el.consentPublish.checked = false;
+  form.addEventListener('input', (event) => {
+    if (event.target === el.testimony) el.consentPublish.checked = false;
+    count(); syncWhen(); save();
+  });
   form.addEventListener('change', () => { syncWhen(); save(); });
 
   restore();

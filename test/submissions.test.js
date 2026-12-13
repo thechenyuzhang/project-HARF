@@ -4,13 +4,12 @@ import { test } from 'node:test';
 import { attachmentType, requestWithdrawal, submitTestimony } from '../src/submit.js';
 
 const receipt = { testimonyId: 'story-id', participantCode: 'HARF-7K2M-QX9D-4TPA', entryNumber: 1 };
-const version = '2026-11-18.v4';
+const version = '2026-12-13.v5';
 
 function fields() {
   const form = new FormData();
   form.set('testimony', ' A test story long enough to submit. ');
   form.set('consentResearch', 'on');
-  form.set('consentReview', 'on');
   return form;
 }
 
@@ -42,7 +41,7 @@ test('story submits the fields the editor expects and returns its real participa
       assert.deepEqual(input.otherAiTools, ['DeepSeek']);
       assert.equal(input.feelingsOther, 'My feeling');
       assert.equal(input.consentVersion, version);
-      assert.equal(input.consentReview, true);
+      assert.equal(input.consentReview, undefined);
       assert.equal(input.consentPublish, true);
       assert.equal(input.contactEmail, 'reader@example.com');
       assert.deepEqual(input.mediaKeys, [uploadKey]);
@@ -71,7 +70,7 @@ test('skipping optional consents omits hidden fields even when a saved draft con
 
 test('required consent, returning codes, and the honeypot are checked before any upload', async () => {
   for (const [change, message] of [
-    [(form) => form.delete('consentReview'), /consent/],
+    [(form) => form.delete('consentResearch'), /consent/],
     [(form) => form.set('hasCode', 'on'), /participant code/],
     [(form) => form.set('website', 'filled'), /website/],
   ]) {
@@ -114,9 +113,12 @@ test('withdrawals validate the message and only confirm an affirmative guest mut
 test('the published story form shows the consent text and version used by the backend', () => {
   const legacy = readFileSync(new URL('../legacy/src/lib/harf.ts', import.meta.url), 'utf8');
   const html = readFileSync(new URL('../share.html', import.meta.url), 'utf8');
-  assert.match(legacy, new RegExp('CONSENT_VERSION = "' + version.replaceAll('.', '\\.') + '"'));
+  assert.match(legacy, new RegExp('DIRECT_PUBLICATION_VERSION = "' + version.replaceAll('.', '\\.') + '"'));
   assert.ok(html.includes(`data-consent-version>${version}</span>`));
-  for (const key of ['research', 'review', 'publish', 'contact']) {
+  assert.ok(!html.includes('consentReview'));
+  assert.match(html, /Publish my full story text immediately/);
+  assert.ok(!html.match(/name="consentPublish"[^>]*checked/));
+  for (const key of ['research', 'contact']) {
     const [, wording] = legacy.match(new RegExp(key + ':\\s*"([^"]+)"'));
     assert.ok(html.includes(wording));
   }

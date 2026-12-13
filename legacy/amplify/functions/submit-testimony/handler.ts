@@ -14,6 +14,7 @@ import {
   GENDERS,
   NOTICED_CHANGE,
   CONSENT_VERSION,
+  DIRECT_PUBLICATION_VERSION,
   FEELINGS,
   LANGUAGES,
   LIMITS,
@@ -135,10 +136,11 @@ const submitStory: Schema["submitTestimony"]["functionHandler"] = async (event) 
     if (args.consentResearch !== true) {
       throw new ValidationError("Consent to store and analyze the contribution is required.");
     }
-    if (args.consentReview !== true) {
+    const direct = args.consentVersion === DIRECT_PUBLICATION_VERSION;
+    if (!direct && args.consentReview !== true) {
       throw new ValidationError("Please confirm that you understand stories are reviewed before publication.");
     }
-    if (args.consentVersion !== CONSENT_VERSION) {
+    if (!direct && args.consentVersion !== CONSENT_VERSION) {
       throw new ValidationError("The consent text has changed. Please reload the page and review it again.");
     }
 
@@ -219,6 +221,9 @@ const submitStory: Schema["submitTestimony"]["functionHandler"] = async (event) 
     const contactId = contactEmail ? randomUUID() : undefined;
     const media = await claimMedia(args.mediaKeys, testimonyId);
 
+    const excerptId = direct && args.consentPublish === true ? randomUUID() : undefined;
+    const characters = Array.from(text);
+    const preview = characters.length > 320 ? characters.slice(0, 320).join("") + "…" : text;
     const testimony = {
       id: testimonyId,
       __typename: "Testimony",
@@ -255,48 +260,46 @@ const submitStory: Schema["submitTestimony"]["functionHandler"] = async (event) 
       consentResearch: true,
       consentPublish: args.consentPublish === true,
       consentContact,
-      consentReview: true,
-      consentVersion: CONSENT_VERSION,
+      consentReview: direct ? undefined : true,
+      consentVersion: args.consentVersion,
       consentRecordedAt: now,
       contactId,
       media: media.length ? media : undefined,
       synthetic: false,
       tone: readTone(text)?.tone,
-      editorialStatus: "NEW",
+      excerptId,
+      excerptDraft: excerptId ? preview : undefined,
+      editorialStatus: excerptId ? "PUBLISHED" : "NEW",
       themes: [],
     };
 
-    const write = () =>
-      contactId
-        ? db.send(
-            new TransactWriteCommand({
-              TransactItems: [
-                { Put: { TableName: TESTIMONY_TABLE, Item: testimony } },
-                {
-                  Put: {
-                    TableName: CONTACT_TABLE,
-                    Item: {
-                      id: contactId,
-                      __typename: "Contact",
-                  purpose: "INTERVIEW",
-                  source: "story",
-                  consentVersion: CONSENT_VERSION,
-                      createdAt: now,
-                      updatedAt: now,
-                      testimonyId,
-                      participantRef,
-                      name: contactName,
-                      email: contactEmail,
-                    },
-                  },
-                },
-              ],
-            }),
-          )
-        : db.send(new PutCommand({ TableName: TESTIMONY_TABLE, Item: testimony }));
+    // Only the opted-in story text crosses the public boundary. Save all records atomically.
+    const items = [{ Put: { TableName: TESTIMONY_TABLE, Item: testimony } }] as
+      NonNullable<ConstructorParameters<typeof TransactWriteCommand>[0]["TransactItems"]>;
+    if (excerptId) {
+      items.push({ Put: {
+        TableName: process.env.EXCERPT_TABLE!,
+        ConditionExpression: "attribute_not_exists(id)",
+        Item: {
+          id: excerptId, __typename: "Excerpt", createdAt: now, updatedAt: now, publishedAt: now,
+          text: preview, body: preview === text ? undefined : text,
+          themes: [], synthetic: false, featured: false,
+        },
+      } });
+    }
+    if (contactId) {
+      items.push({ Put: {
+        TableName: CONTACT_TABLE,
+        Item: {
+          id: contactId, __typename: "Contact", purpose: "INTERVIEW", source: "story",
+          consentVersion: args.consentVersion, createdAt: now, updatedAt: now,
+          testimonyId, participantRef, name: contactName, email: contactEmail,
+        },
+      } });
+    }
 
     try {
-      await write();
+      await db.send(new TransactWriteCommand({ TransactItems: items }));
     } catch (err) {
       await deleteObjects(media.map((m) => m.key));
       throw err;

@@ -62,7 +62,7 @@ function renderStory(t) {
     if (i) themes.insertAdjacentHTML('beforeend', STAR);
     themes.append(element('span', name));
   });
-  $('.reader__title').textContent = t.title || t.text;
+  $('.reader__title').textContent = t.title || (t.body ? 'Testimony' : t.text);
   $('.reader__credit').textContent = t.credit;
   $('.reader__credit').hidden = !t.credit;
   $('.reader__meta').textContent = storyMeta(t);

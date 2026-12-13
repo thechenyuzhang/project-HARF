@@ -41,7 +41,7 @@ function requireResult({ data, errors }, valid, fallback) {
 export async function submitTestimony(client, fields, files, consentVersion, upload = uploadAttachment) {
   const text = field(fields, 'testimony');
   if (!text || text.length < 20 || text.length > 20000) throw new Error('Write between 20 and 20,000 characters.');
-  if (!fields.has('consentResearch') || !fields.has('consentReview')) throw new Error('Tick both required consent boxes.');
+  if (!fields.has('consentResearch')) throw new Error('Research consent is required.');
   if (field(fields, 'website')) throw new Error('Clear the website field before submitting.');
   const contact = fields.has('consentContact');
   const email = field(fields, 'email');
@@ -79,7 +79,6 @@ export async function submitTestimony(client, fields, files, consentVersion, upl
     noticedChange,
     firstNoticed: noticedChange ? field(fields, 'firstNoticed') : undefined,
     consentResearch: true,
-    consentReview: true,
     consentPublish: fields.has('consentPublish'),
     consentContact: contact,
     contactName: contact ? field(fields, 'contactName') : undefined,

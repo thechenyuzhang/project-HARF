@@ -145,6 +145,8 @@ export type EditorialStatus = (typeof EDITORIAL_STATUSES)[number];
  * The consent wording a participant agrees to. Bump the version whenever the
  * text changes: every testimony stores the version it was submitted under.
  */
+export const DIRECT_PUBLICATION_VERSION = "2026-12-13.v5";
+// Retain the original terms for legacy clients and reflections.
 export const CONSENT_VERSION = "2026-11-18.v4";
 
 export const CONSENT_TEXT = {
