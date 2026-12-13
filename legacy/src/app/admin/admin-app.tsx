@@ -8,11 +8,13 @@ import "@/lib/amplify";
 import { AnalyticsPanel } from "./analytics-panel";
 import { ExportPanel } from "./export-panel";
 import { RequestsPanel } from "./requests-panel";
+import { TestimonyUpload } from "./testimony-upload";
 import { TestimonyReview } from "./testimony-review";
 import { WeeklyQuestions } from "./weekly-questions";
 
 const TABS = [
   { id: "review", label: "Testimonies" },
+  { id: "upload", label: "Upload testimony" },
   { id: "weekly", label: "Question of the Week" },
   { id: "requests", label: "Withdrawal requests" },
   { id: "analytics", label: "Analytics" },
@@ -32,6 +34,7 @@ export function AdminApp() {
 
 function Dashboard({ email, signOut }: { email?: string; signOut?: () => void }) {
   const [isEditor, setIsEditor] = useState<boolean | null>(null);
+  const [uploadedId, setUploadedId] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>("review");
 
   useEffect(() => {
@@ -67,7 +70,7 @@ function Dashboard({ email, signOut }: { email?: string; signOut?: () => void })
               <button
                 key={t.id}
                 type="button"
-                onClick={() => setTab(t.id)}
+                onClick={() => { setUploadedId(null); setTab(t.id); }}
                 aria-current={tab === t.id ? "page" : undefined}
                 className={`border-b-2 pb-2 ${tab === t.id ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"}`}
               >
@@ -76,7 +79,8 @@ function Dashboard({ email, signOut }: { email?: string; signOut?: () => void })
             ))}
           </nav>
           <div className="mt-8">
-            {tab === "review" && <TestimonyReview />}
+            {tab === "review" && <TestimonyReview initialId={uploadedId} />}
+            {tab === "upload" && <TestimonyUpload onReview={id => { setUploadedId(id); setTab("review"); }} />}
             {tab === "weekly" && <WeeklyQuestions />}
             {tab === "requests" && <RequestsPanel />}
             {tab === "analytics" && <AnalyticsPanel />}

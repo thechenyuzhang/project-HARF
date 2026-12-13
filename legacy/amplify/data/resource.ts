@@ -7,8 +7,8 @@ import { participant } from "../functions/participant/resource";
  * Data model
  *
  * Testimony      private. The original, unedited contribution plus context,
- *                consent record and editorial metadata. Created only by the
- *                submitTestimony function; editors can read it but can never
+ *                consent record and editorial metadata. Created by submission or
+ *                admin import. Editors can read it but can never
  *                change the original text, context or consent fields.
  * Contact        private, separate table. Only exists when the participant
  *                opted in: to an interview (from the consent step) or to a
@@ -313,6 +313,21 @@ const schema = a.schema({
     .returns(a.boolean())
     .authorization((allow) => [allow.guest(), allow.authenticated()])
     .handler(a.handler.function(submitTestimony)),
+
+  importTestimony: a
+    .mutation()
+    .arguments({
+      text: a.string().required(),
+      title: a.string(),
+      language: a.string(),
+      consentResearch: a.boolean().required(),
+      consentPublish: a.boolean().required(),
+      creditName: a.string(),
+      consentNamedCredit: a.boolean().required(),
+    })
+    .returns(a.ref("SubmitTestimonyResult"))
+    .authorization((allow) => [allow.group("ADMINS")])
+    .handler(a.handler.function(editorial)),
 
   publishExcerpt: a
     .mutation()

@@ -1,4 +1,5 @@
-import { randomBytes, randomUUID } from "node:crypto";
+import { newParticipantCode } from "../shared/participant-code";
+import { randomUUID } from "node:crypto";
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { DynamoDBDocumentClient, PutCommand, QueryCommand, ScanCommand, TransactWriteCommand } from "@aws-sdk/lib-dynamodb";
 import { CopyObjectCommand, DeleteObjectCommand, HeadObjectCommand, S3Client } from "@aws-sdk/client-s3";
@@ -20,7 +21,6 @@ import {
   LIMITS,
   MEDIA,
   OPTIONAL_PROMPTS,
-  PARTICIPANT_CODE_ALPHABET,
   PARTICIPANT_CODE_PATTERN,
   RELATIONSHIPS,
   isAllowedMediaType,
@@ -109,13 +109,6 @@ function oneOf<T extends readonly string[]>(value: string | null | undefined, al
   if (!(allowed as readonly string[]).includes(v)) throw new ValidationError(`Unexpected value: ${v}`);
   return v;
 }
-
-function newParticipantCode(): string {
-  const bytes = randomBytes(12);
-  const chars = Array.from(bytes, (b) => PARTICIPANT_CODE_ALPHABET[b % PARTICIPANT_CODE_ALPHABET.length]);
-  return `HARF-${chars.slice(0, 4).join("")}-${chars.slice(4, 8).join("")}-${chars.slice(8, 12).join("")}`;
-}
-
 
 const submitStory: Schema["submitTestimony"]["functionHandler"] = async (event) => {
   const args = event.arguments;

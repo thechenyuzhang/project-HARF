@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { client, errorMessage, listAll, type Contact, type Testimony } from "@/lib/amplify";
 import {
+  DIRECT_PUBLICATION_VERSION,
   EDITORIAL_STATUSES,
   FIRST_NOTICED_PROMPT,
   LANGUAGES,
@@ -30,12 +31,12 @@ async function fetchTestimonies() {
   return all.sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
 }
 
-export function TestimonyReview() {
+export function TestimonyReview({ initialId }: { initialId: string | null }) {
   const [items, setItems] = useState<Testimony[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<EditorialStatus | "ALL">("ALL");
   const [query, setQuery] = useState("");
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(initialId);
 
   const load = useCallback(
     () =>
@@ -184,12 +185,14 @@ function TestimonyDetail({
   const [status, setStatus] = useState<EditorialStatus>(t.editorialStatus);
   const [themes, setThemes] = useState<string[]>((t.themes ?? []).filter((x): x is string => !!x));
   const [notes, setNotes] = useState(t.editorNotes ?? "");
-  const [excerpt, setExcerpt] = useState(t.excerptDraft ?? "");
+  const fullConsent = t.consentPublish && ["admin-import.v1", DIRECT_PUBLICATION_VERSION].includes(t.consentVersion);
+  const preview = Array.from(t.originalText).slice(0, 320).join("");
+  const [excerpt, setExcerpt] = useState(t.excerptDraft ?? (fullConsent ? preview : ""));
   const [category, setCategory] = useState(t.relationship ?? "Participant");
   const [title, setTitle] = useState(t.title ?? "");
-  const [body, setBody] = useState("");
-  const [showCountry, setShowCountry] = useState(true);
-  const [showAge, setShowAge] = useState(true);
+  const [body, setBody] = useState(fullConsent && preview !== t.originalText ? t.originalText : "");
+  const [showCountry, setShowCountry] = useState(false);
+  const [showAge, setShowAge] = useState(false);
   const [credit, setCredit] = useState(t.consentNamedCredit === true);
   const [featured, setFeatured] = useState(false);
   const [exactDate, setExactDate] = useState(t.consentNamedCredit === true);
@@ -207,6 +210,7 @@ function TestimonyDetail({
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const [contact, setContact] = useState<Contact | null>(null);
+  const [loadedExcerpt, setLoadedExcerpt] = useState<string | null>(null);
   const [history, setHistory] = useState<Testimony[]>([]);
 
   useEffect(() => {
@@ -214,6 +218,27 @@ function TestimonyDetail({
       setHistory(data ?? []),
     );
   }, [t.participantRef]);
+
+  useEffect(() => {
+    if (!t.excerptId) return;
+    let active = true;
+    client.models.Excerpt.get({ id: t.excerptId }, auth).then(({ data }) => {
+      if (!active) return;
+      if (!data) throw new Error("Missing public copy");
+      setLoadedExcerpt(data.id);
+      setExcerpt(data.text);
+      setTitle(data.title ?? "");
+      setBody(data.body ?? "");
+      setCredit(Boolean(data.creditName));
+      setShowCountry(Boolean(data.country));
+      setShowAge(Boolean(data.ageRange));
+      setExactDate(Boolean(data.exactDate));
+      setCategory(data.participantCategory ?? "Participant");
+    }).catch(() => {
+      if (active) setMessage({ kind: "error", text: "Could not load the public copy. Reopen this testimony before editing." });
+    });
+    return () => { active = false; };
+  }, [t.excerptId]);
 
   const dirty =
     status !== t.editorialStatus ||
@@ -235,16 +260,12 @@ function TestimonyDetail({
 
   async function refresh() {
     const { data } = await client.models.Testimony.get({ id: t.id }, auth);
-    if (data) onChange(data);
+    if (!data) throw new Error("Could not reload this testimony. Refresh before making more changes.");
+    onChange(data);
   }
 
   const save = () =>
     run(async () => {
-      // Rejecting or archiving a published story takes it out of the archive too.
-      if (t.excerptId && (status === "REJECTED" || status === "ARCHIVED")) {
-        const res = await client.mutations.unpublishExcerpt({ testimonyId: t.id }, auth);
-        if (res.errors?.length) throw new Error(errorMessage(res.errors, "Could not unpublish."));
-      }
       const { data, errors } = await client.models.Testimony.update(
         {
           id: t.id,
@@ -284,16 +305,16 @@ function TestimonyDetail({
       if (!data) throw new Error(errorMessage(errors, "Could not publish."));
       await refresh();
       setStatus("PUBLISHED");
-      return t.excerptId ? "Published excerpt updated." : "Excerpt published to the archive.";
+      return t.excerptId ? "Publication updated." : "Published to the Living Archive.";
     });
 
   const unpublish = () =>
     run(async () => {
-      const { errors } = await client.mutations.unpublishExcerpt({ testimonyId: t.id }, auth);
-      if (errors?.length) throw new Error(errorMessage(errors, "Could not unpublish."));
+      const { data, errors } = await client.mutations.unpublishExcerpt({ testimonyId: t.id }, auth);
+      if (!data || errors?.length) throw new Error(errorMessage(errors, "Could not unpublish."));
       await refresh();
       setStatus(t.editorialStatus === "WITHDRAWN" ? "WITHDRAWN" : "APPROVED");
-      return "Excerpt removed from the archive.";
+      return "Unpublished. The original remains private.";
     });
 
   const remove = () => {
@@ -459,7 +480,7 @@ function TestimonyDetail({
         <div className="grid gap-5 sm:grid-cols-[200px_1fr]">
           <label className="block text-sm">
             <span className="mb-1.5 block font-medium">Status</span>
-            <select value={status} onChange={(e) => setStatus(e.target.value as EditorialStatus)} className={inputClass}>
+            <select disabled={!!t.excerptId || t.editorialStatus === "WITHDRAWN"} value={status} onChange={(e) => setStatus(e.target.value as EditorialStatus)} className={inputClass}>
               {EDITORIAL_STATUSES.map((s) => (
                 <option key={s} value={s} disabled={s === "PUBLISHED" && !t.excerptId}>
                   {STATUS_LABEL[s]}
@@ -513,7 +534,7 @@ function TestimonyDetail({
 
       <div className="space-y-4 border-t border-ink pt-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="eyebrow">Public excerpt</p>
+          <p className="eyebrow">Publication</p>
           {t.excerptId ? (
             <span className="flex items-center gap-3">
               <FeatureToggle excerptId={t.excerptId} />
@@ -525,7 +546,9 @@ function TestimonyDetail({
           <Notice kind="error">The participant did not allow publication. This testimony can&apos;t be published.</Notice>
         ) : (
           <>
+            <p className="text-sm text-muted">{t.excerptId ? "Unpublish to remove this story from the public archive and keep the private original." : "Private until published. Check the excerpt, full text and attribution below."}</p>
             <textarea
+              aria-label="Public excerpt"
               value={excerpt}
               onChange={(e) => setExcerpt(e.target.value)}
               rows={5}
@@ -620,8 +643,8 @@ function TestimonyDetail({
           Save
         </button>
         {t.consentPublish ? (
-          <button type="button" onClick={publish} disabled={busy || !excerpt.trim() || status === "WITHDRAWN" || (bodyEdited && !approvedEdits) || (needsConfirmation && !authorConfirmed)} className={secondaryButton}>
-            {t.excerptId ? "Update published excerpt" : "Approve & publish excerpt"}
+          <button type="button" onClick={publish} disabled={busy || (!!t.excerptId && loadedExcerpt !== t.excerptId) || !excerpt.trim() || status === "WITHDRAWN" || t.editorialStatus === "WITHDRAWN" || (bodyEdited && !approvedEdits) || (needsConfirmation && !authorConfirmed)} className={secondaryButton}>
+            {t.excerptId ? "Update publication" : body.trim() || excerpt.trim() === t.originalText.trim() ? "Publish testimony" : "Publish excerpt"}
           </button>
         ) : null}
         {t.excerptId ? (

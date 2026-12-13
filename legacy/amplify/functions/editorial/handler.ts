@@ -1,9 +1,12 @@
 import { randomUUID } from "node:crypto";
 import type { AppSyncResolverEvent } from "aws-lambda";
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
-import { DynamoDBDocumentClient, GetCommand, TransactWriteCommand } from "@aws-sdk/lib-dynamodb";
+import { DynamoDBDocumentClient, GetCommand, PutCommand, TransactWriteCommand } from "@aws-sdk/lib-dynamodb";
 import { DeleteObjectsCommand, S3Client } from "@aws-sdk/client-s3";
-import { LIMITS, THEMES, sameText } from "../../../src/lib/harf";
+import { newParticipantCode } from "../shared/participant-code";
+import { participantRefFor } from "../shared/participant-ref";
+import { readTone } from "../../../src/lib/tone";
+import { LANGUAGES, LIMITS, THEMES, sameText } from "../../../src/lib/harf";
 
 const db = DynamoDBDocumentClient.from(new DynamoDBClient({}), {
   marshallOptions: { removeUndefinedValues: true },
@@ -33,6 +36,42 @@ type PublishArgs = {
 };
 
 const clean = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : undefined);
+
+// AppSync restricts this mutation to ADMINS. Publication remains a separate action.
+async function importTestimony(args: Record<string, unknown>) {
+  const text = clean(args.text);
+  const title = clean(args.title);
+  const language = clean(args.language);
+  const creditName = clean(args.creditName);
+  if (!text || text.length < LIMITS.testimonyMin || text.length > LIMITS.testimonyMax || text.includes("\0")) {
+    throw new Error("Enter a valid testimony of 20 to 20,000 characters.");
+  }
+  if (args.consentResearch !== true) throw new Error("Research permission is required.");
+  if (language && !LANGUAGES.some(l => l.code === language)) throw new Error("Unknown language.");
+  if ([title, creditName].some(value => value && value.length > LIMITS.shortField)) {
+    throw new Error("Title or name is too long.");
+  }
+  const consentPublish = args.consentPublish === true;
+  const consentNamedCredit = args.consentNamedCredit === true;
+  if (consentNamedCredit !== Boolean(creditName) || (consentNamedCredit && !consentPublish)) {
+    throw new Error("A byline requires both publication and written credit permission.");
+  }
+  const now = new Date().toISOString();
+  const participantCode = newParticipantCode();
+  const testimonyId = "import-" + randomUUID();
+  await db.send(new PutCommand({
+    TableName: TESTIMONY_TABLE,
+    ConditionExpression: "attribute_not_exists(id)",
+    Item: {
+      id: testimonyId, __typename: "Testimony", createdAt: now, updatedAt: now, submittedAt: now,
+      originalText: text, title, language, channel: "OPEN", entryNumber: 1,
+      participantRef: participantRefFor(participantCode), synthetic: false, tone: readTone(text)?.tone,
+      consentResearch: true, consentPublish, consentNamedCredit, creditName, consentContact: false,
+      consentVersion: "admin-import.v1", consentRecordedAt: now, editorialStatus: "NEW", themes: [],
+    },
+  }));
+  return { testimonyId, participantCode, entryNumber: 1 };
+}
 
 async function loadTestimony(id: string) {
   const res = await db.send(new GetCommand({ TableName: TESTIMONY_TABLE, Key: { id } }));
@@ -123,7 +162,8 @@ async function publish(args: PublishArgs) {
             Key: { id: testimony.id },
             UpdateExpression:
               "SET excerptId = :e, excerptDraft = :t, themes = :th, editorialStatus = :s, reviewedAt = :n, updatedAt = :n",
-            ConditionExpression: "consentPublish = :true",
+            ConditionExpression: "consentPublish = :true AND editorialStatus <> :withdrawn AND " +
+              (testimony.excerptId ? "excerptId = :e" : "attribute_not_exists(excerptId)"),
             ExpressionAttributeValues: {
               ":e": excerptId,
               ":t": text,
@@ -131,6 +171,7 @@ async function publish(args: PublishArgs) {
               ":s": "PUBLISHED",
               ":n": now,
               ":true": true,
+              ":withdrawn": "WITHDRAWN",
             },
           },
         },
@@ -152,8 +193,11 @@ async function unpublish(testimonyId: string) {
           Update: {
             TableName: TESTIMONY_TABLE,
             Key: { id: testimonyId },
+            ConditionExpression: "excerptId = :old AND editorialStatus = :previous",
             UpdateExpression: "REMOVE excerptId SET editorialStatus = :s, updatedAt = :n",
             ExpressionAttributeValues: {
+              ":old": testimony.excerptId,
+              ":previous": testimony.editorialStatus,
               ":s": testimony.editorialStatus === "WITHDRAWN" ? "WITHDRAWN" : "APPROVED",
               ":n": now,
             },
@@ -192,6 +236,8 @@ type ResolverEvent = AppSyncResolverEvent<Record<string, unknown>> & { fieldName
 export const handler = async (event: ResolverEvent) => {
   const fieldName = event.fieldName ?? event.info?.fieldName;
   switch (fieldName) {
+    case "importTestimony":
+      return importTestimony(event.arguments);
     case "publishExcerpt":
       return publish(event.arguments as unknown as PublishArgs);
     case "unpublishExcerpt":
