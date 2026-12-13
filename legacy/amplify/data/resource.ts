@@ -91,8 +91,9 @@ const schema = a.schema({
       consentPublish: a.boolean().required().authorization(editorsReadOnly),
       consentContact: a.boolean().required().authorization(editorsReadOnly),
       consentReview: a.boolean().authorization(editorsReadOnly), // understood review comes before publication
-      consentVersion: a.string().required().authorization(editorsReadOnly),
-      consentRecordedAt: a.datetime().required().authorization(editorsReadOnly),
+      // Older testimonies predate consent tracking. New submissions still require a version.
+      consentVersion: a.string().authorization(editorsReadOnly),
+      consentRecordedAt: a.datetime().authorization(editorsReadOnly),
       contactId: a.id().authorization(editorsReadOnly),
       media: a.ref("MediaItem").array().authorization(editorsReadOnly),
       synthetic: a.boolean().authorization(editorsReadOnly),

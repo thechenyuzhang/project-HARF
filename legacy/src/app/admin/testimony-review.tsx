@@ -185,7 +185,8 @@ function TestimonyDetail({
   const [status, setStatus] = useState<EditorialStatus>(t.editorialStatus);
   const [themes, setThemes] = useState<string[]>((t.themes ?? []).filter((x): x is string => !!x));
   const [notes, setNotes] = useState(t.editorNotes ?? "");
-  const fullConsent = t.consentPublish && ["admin-import.v1", DIRECT_PUBLICATION_VERSION].includes(t.consentVersion);
+  const fullConsent = t.consentPublish &&
+    (t.consentVersion === "admin-import.v1" || t.consentVersion === DIRECT_PUBLICATION_VERSION);
   const preview = Array.from(t.originalText).slice(0, 320).join("");
   const [excerpt, setExcerpt] = useState(t.excerptDraft ?? (fullConsent ? preview : ""));
   const [category, setCategory] = useState(t.relationship ?? "Participant");
@@ -448,7 +449,7 @@ function TestimonyDetail({
           value={[...(t.feelings ?? []).filter((f) => f !== "Other"), t.feelingsOther].filter(Boolean).join(", ")}
         />
         <div>
-          <dt className="text-xs text-muted">Consent ({t.consentVersion})</dt>
+          <dt className="text-xs text-muted">Consent ({t.consentVersion ?? "version not recorded"})</dt>
           <dd className="mt-1 flex flex-wrap gap-1">
             <Badge tone={t.consentResearch ? "ok" : "no"}>Research</Badge>
             <Badge tone={t.consentPublish ? "ok" : "no"}>Publish {t.consentPublish ? "✓" : "✗"}</Badge>
