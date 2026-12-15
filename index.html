@@ -191,41 +191,8 @@
         </div>
 
         <figure class="what__figure">
-          <svg class="portrait" viewBox="0 0 500 580" role="img" aria-label="Painted figure of a person seen from behind, looking over their shoulder, with loose hand-drawn lines around it">
-            <defs>
-              <filter id="hand" x="-5%" y="-5%" width="110%" height="110%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="5" result="n" />
-                <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
-              </filter>
-              <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16" /></filter>
-            </defs>
-            <!-- sombra laranja atrás da figura, deslocada para baixo e para a direita -->
-            <g class="portrait__shadow" transform="translate(22 58)">
-              <ellipse cx="278" cy="112" rx="72" ry="84" />
-              <path d="M262 196 C 300 180, 350 186, 372 214 C 410 262, 418 360, 410 452 L 210 462 C 200 380, 214 268, 262 196 Z" />
-            </g>
-            <image href="src/assets/harf-figura.png" x="0" y="40" width="500" height="500" />
-            <g filter="url(#hand)">
-              <!-- contorno solto por cima da pintura, como um esboço a lápis -->
-              <g class="portrait__ink" transform="translate(0 40)">
-                <path d="M350 192 C 392 226, 414 300, 410 396" />
-                <path d="M258 226 C 222 262, 200 322, 196 432" />
-                <path class="portrait__accent" d="M362 206 C 398 244, 420 312, 418 372" />
-              </g>
-              <!-- rabiscos de sombra -->
-              <g class="portrait__ink portrait__ink--light" transform="translate(0 40)">
-                <path d="M120 300 l46 -40 M112 332 l62 -54 M110 364 l60 -52 M116 392 l48 -42" />
-                <path d="M426 420 l30 -26 M420 448 l44 -38 M424 472 l34 -30" />
-              </g>
-              <!-- moldura à mão, com os cantos abertos -->
-              <g class="portrait__ink portrait__frame">
-                <path d="M54 26 C 190 12, 360 20, 486 8" />
-                <path d="M22 10 C 30 200, 12 400, 20 572" />
-                <path d="M6 562 C 170 574, 350 566, 496 546" />
-                <path d="M474 14 C 484 200, 468 390, 480 540" />
-              </g>
-            </g>
-          </svg>
+          <img class="portrait" src="src/assets/constellation-face.svg" width="450" height="460"
+            alt="A line-drawn face merging into a constellation against a midnight blue circle." />
         </figure>
       </section>
 
@@ -237,6 +204,12 @@
         <!-- TEXTO PROVISÓRIO nos quatro cartões: trocar pelo texto real. -->
         <article class="path" id="living-archive">
             <svg class="tile" viewBox="0 0 320 222" role="img" aria-label="Hand-drawn constellation of stars joined by lines">
+            <defs>
+              <filter id="hand" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="5" result="n" />
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
+              </filter>
+            </defs>
               <g filter="url(#hand)">
                 <path class="tile__block tile--navy" d="M22 6 C 110 2, 220 8, 300 4 C 312 4, 318 12, 317 26 C 320 90, 314 150, 316 196 C 316 210, 308 216, 296 215 C 200 220, 100 212, 24 217 C 10 217, 4 210, 5 196 C 2 130, 8 70, 4 24 C 4 12, 10 6, 22 6 Z"/>
                 <path class="tile__line tile__line--paper" d="M48 152 L96 88 L152 122 L204 58 L258 102 L276 166 L182 176 M152 122 L182 176"/><g class="tile__stars"><path d="M48 143 l2.5 6.5 6.5 2.5 -6.5 2.5 -2.5 6.5 -2.5 -6.5 -6.5 -2.5 6.5 -2.5 Z"/><path d="M96 76 l3.4 8.6 8.6 3.4 -8.6 3.4 -3.4 8.6 -3.4 -8.6 -8.6 -3.4 8.6 -3.4 Z"/><path d="M152 114 l2.2 5.8 5.8 2.2 -5.8 2.2 -2.2 5.8 -2.2 -5.8 -5.8 -2.2 5.8 -2.2 Z"/><path d="M204 44 l3.9 10.1 10.1 3.9 -10.1 3.9 -3.9 10.1 -3.9 -10.1 -10.1 -3.9 10.1 -3.9 Z"/><path d="M258 93 l2.5 6.5 6.5 2.5 -6.5 2.5 -2.5 6.5 -2.5 -6.5 -6.5 -2.5 6.5 -2.5 Z"/><path d="M276 155 l3.1 7.9 7.9 3.1 -7.9 3.1 -3.1 7.9 -3.1 -7.9 -7.9 -3.1 7.9 -3.1 Z"/><path d="M182 168 l2.2 5.8 5.8 2.2 -5.8 2.2 -2.2 5.8 -2.2 -5.8 -5.8 -2.2 5.8 -2.2 Z"/></g><path class="tile__dots tile__line--paper" d="M70 44 h.1 M120 178 h.1 M236 40 h.1 M290 60 h.1 M228 150 h.1 M30 96 h.1"/>

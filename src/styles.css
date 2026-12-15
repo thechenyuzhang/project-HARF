@@ -345,8 +345,6 @@ html {
   color: var(--harf-argila);
 }
 
-/* Figura pintada com traços à mão por cima. */
-
 .portrait {
   display: block;
   width: 100%;
@@ -356,37 +354,10 @@ html {
   overflow: visible;
 }
 
-.portrait__shadow {
-  fill: var(--harf-ferrugem-clara);
-  opacity: 0.55;
-  filter: url(#soft);
-}
-
 @media (min-width: 761px) {
   .what__text {
     padding-top: clamp(40px, 6vw, 88px);
   }
-}
-
-.portrait__ink path {
-  fill: none;
-  stroke: var(--harf-cafe);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.portrait__ink--light path {
-  stroke-width: 1.2;
-  opacity: 0.55;
-}
-
-.portrait__ink .portrait__accent {
-  stroke: var(--harf-ferrugem);
-}
-
-.portrait__frame path {
-  stroke-width: 2.2;
 }
 
 .ink-rule--page {
