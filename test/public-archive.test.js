@@ -54,3 +54,11 @@ test('shows only server-supplied privacy-protected participant and word totals',
     {dimension:'tone',label:'mixed',count:35}, {dimension:'words',label:'suppressed',count:1},
   ])), { participants:15, words:[{word:'trust',count:10}] });
 });
+
+test('keeps valid leap days and omits invalid dates without revealing a day', () => {
+  assert.equal(formatStoryDate({date:'2024-02-29', exactDate:true}), 'February 29, 2024');
+  assert.equal(formatStoryDate({date:'2024-02-29'}), 'February 2024');
+  assert.equal(formatStoryDate({date:'2025-02-29'}), '');
+  assert.equal(formatStoryDate({date:'2024-02-30', exactDate:true}), '');
+  assert.equal(formatStoryDate({date:42}), '');
+});

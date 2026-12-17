@@ -61,8 +61,12 @@ export async function loadArchiveStats(client) {
 
 export function formatStoryDate(story) {
   if (!story.date) return '';
-  const date = new Date(story.date.slice(0, 10) + 'T12:00:00Z');
-  return Number.isNaN(date.valueOf()) ? '' : date.toLocaleDateString('en-US', {
+  if (typeof story.date !== 'string') return '';
+  const day = story.date.slice(0, 10);
+  const date = new Date(day + 'T12:00:00Z');
+  // JavaScript can silently roll February 30 into March.
+  if (Number.isNaN(date.valueOf()) || date.toISOString().slice(0, 10) !== day) return '';
+  return date.toLocaleDateString('en-US', {
     month: 'long', year: 'numeric', day: story.exactDate ? 'numeric' : undefined, timeZone: 'UTC',
   });
 }
