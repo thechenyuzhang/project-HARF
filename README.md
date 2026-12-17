@@ -1,18 +1,32 @@
 # HARF · Human Agency, Reasoning & Futures
 
-How do people describe a change in their own judgment when AI enters the room? HARF collects accounts and presents edited excerpts alongside a timeline. The static pages and the publishing system have different jobs. A reader can explore the design locally without connecting a copy of the site to a live participant database.
+What changes in a person's judgment when AI enters a decision? HARF presents edited accounts alongside a timeline. Even a small formatting choice matters here. If someone shares only the month of an experience, displaying January 1 would quietly add a fact they never supplied.
 
-## Follow a story through the archive
+![A month-only story retains its original precision and publicly approved credit.](docs/project-overview.png)
 
-[The public reader](src/public-archive.js) requests approved excerpts in pages of 100, deduplicates them by ID and joins reflections to their parent story. Fictional records, blank excerpts and reflections without a visible parent stay out of the reader. A contributor's chosen date precision survives rendering. For example, a January contribution with no permission to show a day appears as `January 2026`.
+## Follow a contribution through the reader
 
-The reader displays only the credits supplied by the public record. [Archive tests](test/public-archive.test.js) exercise pagination, attribution, date precision and errors with an in-memory client. [Submission tests](test/submissions.test.js) cover a separate path. Use synthetic fixtures when contributing a regression case. Keep real submissions and participant identifiers out of issues and pull requests.
+| Boundary | What the reader does | Inspect |
+| --- | --- | --- |
+| Selection | Reads approved excerpts in pages of 100 and removes duplicate IDs. | [Public archive](src/public-archive.js) |
+| Context | Shows a reflection only with a visible parent story. | [Archive examples](test/public-archive.test.js) |
+| Attribution | Uses the credit carried by the public record and keeps the available date precision. | [Submission checks](test/submissions.test.js) |
+
+The local archive tests run with a stand-in for the data service. A working renderer cannot establish whether an editorial decision or withdrawal actually took place. Use fictional examples when reporting issues, and keep participant details out of test fixtures.
+
+<details>
+<summary>Review the static site locally</summary>
 
 ## Local review
 
 With Node 22, run `npm ci`, `npm test` and `npm run build` from the repository root. Run `npm run preview` to inspect the static output. A successful build does not verify a live submission, removal request or editorial decision. Those require a configured test environment. The [timeline notes](data/README.md) explain how to edit its data.
 
 The current site uses HTML, CSS and browser JavaScript. The [legacy application](legacy/) also supplies the production editor and survey. Publication and backend settings are separate from local validation. The original maintenance guide follows in Portuguese.
+
+</details>
+
+<details>
+<summary>Guia de manutenção em português</summary>
 
 ## Guia de manutenção
 
@@ -61,3 +75,5 @@ numa subpasta. Os endereços do site antigo (`/share/`, `/archive/`, `/privacy/`
 - Novas contribuições chegam à fila privada de revisão. Pedidos de retirada chegam ao painel dos editores. A pessoa recebe confirmação após a resposta do servidor.
 - Os eventos da Timeline vêm de `data/timeline.json`. Veja os detalhes em [`data/README.md`](data/README.md).
 - O contato e as redes do rodapé ainda não têm endereço: ver o comentário no rodapé de `index.html`.
+
+</details>
